@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>remio – Windows, přihlášení, prémiová, tmavý režim</title>
+<link rel="stylesheet" href="win.css">
+<style>body{margin:0}
+.w .pw{position:absolute;left:220px;top:130px;width:1000px;height:640px;flex-direction:row;background:var(--layer)}
+.pf{width:412px;flex:none;display:flex;flex-direction:column;padding:16px 48px 22px}
+.mark{display:flex;align-items:center;gap:9px;margin-top:22px;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.w .mark .logo{width:30px;height:30px;border-radius:7px;box-shadow:0 5px 14px rgba(0,102,204,.35)}
+.w .mark .logo .i{width:18px;height:18px;stroke-width:2.8}
+.pmid{margin:auto 0}
+.w .pf h1{font:700 30px/1.12 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.02em}
+.w .lead{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.45}
+.fl{margin-top:14px}.fl label{display:block;font-weight:600;font-size:13px;margin:12px 0 5px}
+.fd{display:flex;align-items:center;height:36px;border-radius:4px;padding:0 12px;background:var(--card);border:1px solid var(--line);border-bottom-color:rgba(128,128,128,.7);color:var(--mut)}
+.fd.foc{border-bottom:2px solid var(--acc)}
+.fd .eye{margin-left:auto;display:flex}
+.w .note{font-size:12.5px;color:var(--mut);margin-top:8px}
+.w .lnk{color:var(--acc)}
+.w .lg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:38px;margin-top:16px;border-radius:4px;font-weight:600}
+.w .lg.acc{background:var(--acc);color:var(--on);box-shadow:0 8px 18px -8px rgba(0,98,196,.6)}
+.w .lg.dis{opacity:.45}
+.w .lg.alt{margin-top:12px;font-weight:500;background:var(--card);border:1px solid var(--line);border-bottom-color:rgba(128,128,128,.45)}
+.or{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--mut);font-size:12px}
+.or span{flex:1;height:1px;background:var(--line)}
+.chipsrv{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);padding:8px 12px;border-radius:99px;background:var(--hov);white-space:nowrap}
+.chipsrv .lnk{margin-left:auto;font-weight:600}
+.art{position:relative;flex:1;margin:8px 8px 8px 0;border-radius:8px;overflow:hidden;color:#fff;background:radial-gradient(70% 60% at 88% 6%,rgba(122,196,255,.75),transparent 65%),radial-gradient(60% 55% at 4% 100%,rgba(120,92,255,.55),transparent 70%),linear-gradient(155deg,#0b1d45 0%,#0a3f9e 48%,#1579e6 100%)}
+.w.dark .art{background:radial-gradient(70% 60% at 88% 6%,rgba(70,150,235,.45),transparent 65%),radial-gradient(60% 55% at 4% 100%,rgba(110,80,230,.35),transparent 70%),linear-gradient(155deg,#070f26 0%,#0a2458 48%,#0c4a94 100%)}
+.art .rings{position:absolute;right:-190px;top:-220px;width:560px;height:560px;stroke:rgba(255,255,255,.14);fill:none}
+.w .art h2{position:absolute;left:40px;top:44px;font:700 28px/1.15 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.02em}
+.w .art p{position:absolute;left:40px;top:120px;width:380px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.85)}
+.cp{position:absolute;right:0;top:0;color:#fff;z-index:2}.cp .off{opacity:.4}
+.shotw{position:absolute;display:block;border-radius:8px;box-shadow:0 30px 60px -10px rgba(2,12,40,.55),0 0 0 .5px rgba(255,255,255,.35)}
+.gc{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:8px;color:var(--ink);white-space:nowrap;background:rgba(255,255,255,.82);backdrop-filter:blur(28px) saturate(1.8);box-shadow:0 18px 40px -8px rgba(2,12,40,.45),inset 0 0 0 .5px rgba(255,255,255,.7)}
+.w.dark .gc{background:rgba(44,46,52,.82);box-shadow:0 18px 40px -8px rgba(0,0,0,.6),inset 0 0 0 .5px rgba(255,255,255,.16)}
+.gc b{display:block;font-size:12.5px}.gc .s{display:block;font-size:11.5px;color:var(--mut)}
+.w .gc .logo{width:30px;height:30px;border-radius:7px}.w .gc .logo .i{width:18px;height:18px;stroke-width:2.8}
+.gc .bar{width:4px;height:30px;border-radius:2px;background:var(--acc)}
+.cn{position:absolute;left:220px;top:800px;width:1000px;font-size:12.5px;line-height:1.45;color:#fff;background:rgba(15,25,45,.62);padding:8px 12px;border-radius:8px}</style>
+<div class="w dark" style="position:relative"><div class="win pw"><div class="pf"><div class="mark"><span class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg></span>remio</div><div class="pmid"><h1>Vítejte zpátky</h1><p class="lead">Vaše úkoly a plány na vás čekají.</p><div class="fl"><label>E-mail</label><div class="fd foc">vy@priklad.cz</div><label>Heslo</label><div class="fd"><span class="eye"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></svg></span></div></div><div style="text-align:right;margin-top:6px"><a class="lnk" href="#" style="font-size:12.5px">Zapomenuté heslo?</a></div><button class="lg acc dis">Přihlásit se</button><div class="or"><span></span>nebo<span></span></div><button class="lg alt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0"/><path d="M15 9h.01"/></svg>Přihlásit se přes PocketID</button><div class="note" style="text-align:center;margin-top:16px">Nemáte účet? <a class="lnk" href="#" style="font-weight:600">Vytvořit účet</a></div></div><div class="chipsrv"><i class="led"></i>remio.moje-domena.cz · verze 1.2.0<a class="lnk" href="#">Změnit</a></div></div><div class="art"><div class="caps cp"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></span><span class="off"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div><svg class="rings" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="90"/><circle cx="280" cy="280" r="140"/><circle cx="280" cy="280" r="190"/><circle cx="280" cy="280" r="240"/><circle cx="280" cy="280" r="279"/></svg><h2>Nic důležitého<br>vám neuteče.</h2><p>Úkoly, kalendář a poznámky na vašem vlastním serveru. Fungují i bez připojení.</p><img class="shotw" src="img/win-kalendar-tmavy.png" alt="Kalendář remio, týdenní pohled" style="left:118px;top:196px;width:560px"><img class="shotw" src="img/win-ukoly-tmave.png" alt="Úkoly remio, seznam Dnes" style="left:40px;top:308px;width:600px"><div class="gc" style="right:22px;top:262px"><span class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg></span><div><b>Zavolat zubaři</b><span class="s">Naléhavá připomínka · 9:00</span></div></div><div class="gc" style="left:18px;bottom:30px"><i class="bar"></i><div><b>Oběd s Janou</b><span class="s">12:00 – 13:00 · Osobní</span></div></div></div></div><div class="cn">Okno 1000 × 640, pevná velikost. Vlevo nativní formulář, vpravo statická grafika se snímky aplikace (ukázková data). Registrace a chybové stavy se vymění jen v levé polovině.</div></div>

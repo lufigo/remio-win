@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="Remio_App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- remio blue of the design instead of the system accent: #0066CC light, #6CB4FF dark -->
+            <Color x:Key="SystemAccentColor">#0066CC</Color>
+            <Color x:Key="SystemAccentColorDark1">#0066CC</Color>
+            <Color x:Key="SystemAccentColorDark2">#0059B3</Color>
+            <Color x:Key="SystemAccentColorDark3">#004C99</Color>
+            <Color x:Key="SystemAccentColorLight1">#3D93E6</Color>
+            <Color x:Key="SystemAccentColorLight2">#6CB4FF</Color>
+            <Color x:Key="SystemAccentColorLight3">#99CCFF</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

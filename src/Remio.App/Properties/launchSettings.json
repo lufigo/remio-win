@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Remio.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Remio.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

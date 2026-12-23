@@ -1,0 +1,395 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Tasks (design WinUkoly): rail, sidebar, task list, details. -->
+<Page
+    x:Class="Remio_App.Views.HomePage"
+    KeyboardAcceleratorPlacementMode="Hidden"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="using:Remio_App.Views">
+    <Page.Resources>
+        <DataTemplate x:Key="GroupTemplate" x:DataType="views:GroupRow">
+            <TextBlock Text="{x:Bind Title}" Foreground="{x:Bind Foreground}" FontSize="12" FontWeight="SemiBold" Margin="2,10,0,4" />
+        </DataTemplate>
+        <DataTemplate x:Key="TaskTemplate" x:DataType="views:TaskRow">
+            <Grid Padding="14,9" ColumnSpacing="12" CornerRadius="6"
+                  Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                  AutomationProperties.Name="{x:Bind Title}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" /><ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Button Tag="{x:Bind Key}" Click="Check_Click" Width="20" Height="20" MinWidth="0" MinHeight="0" Padding="0" CornerRadius="10"
+                        VerticalAlignment="Top" Margin="0,1,0,0" BorderThickness="1.5" BorderBrush="{x:Bind Ring}" Background="{x:Bind CheckFill}"
+                        AutomationProperties.Name="{x:Bind Title}">
+                    <FontIcon Glyph="{x:Bind CheckGlyph}" FontSize="11" Foreground="White" />
+                </Button>
+                <StackPanel Grid.Column="1">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="{x:Bind Priority}" FontWeight="Bold" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                        <TextBlock Text="{x:Bind Title}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <TextBlock Text="{x:Bind Meta}" Visibility="{x:Bind MetaVisibility}" Foreground="{x:Bind MetaBrush}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+        <views:RowSelector x:Key="RowSelector" Group="{StaticResource GroupTemplate}" Task="{StaticResource TaskTemplate}" />
+        <Style x:Key="SectionText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="10,16,0,4" />
+        </Style>
+        <Style x:Key="DetailHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Setter Property="Margin" Value="0,14,0,6" />
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+        <Style x:Key="CardRow" TargetType="Grid">
+            <Setter Property="Padding" Value="12,4" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="ColumnSpacing" Value="10" />
+        </Style>
+        <Style x:Key="SideButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="MinHeight" Value="36" />
+        </Style>
+    </Page.Resources>
+    <Page.KeyboardAccelerators>
+        <KeyboardAccelerator Modifiers="Control" Key="N" Invoked="NewTask_Invoked" />
+        <KeyboardAccelerator Modifiers="Control" Key="K" Invoked="Search_Invoked" />
+        <KeyboardAccelerator Modifiers="Control" Key="Z" Invoked="Undo_Invoked" />
+    </Page.KeyboardAccelerators>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" /><RowDefinition />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="16,0,0,0" VerticalAlignment="Center">
+            <Border Width="18" Height="18" CornerRadius="4" Background="#0A6CFF">
+                <FontIcon Glyph="&#xE73E;" FontSize="10" Foreground="White" />
+            </Border>
+            <TextBlock Text="remio" FontSize="12" />
+        </StackPanel>
+        <TextBox x:Uid="Search_Box" x:Name="SearchBox" AutomationProperties.AutomationId="Search" Width="440" HorizontalAlignment="Center"
+                 VerticalAlignment="Center" TextChanged="Search_Changed" />
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="RailColumn" Width="64" /><ColumnDefinition x:Name="SideColumn" Width="256" /><ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <Grid x:Name="Rail" Padding="0,4,0,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" /><RowDefinition /><RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Spacing="4" HorizontalAlignment="Center">
+                    <Button x:Name="TasksRail" AutomationProperties.AutomationId="RailTasks" Width="56" Height="52" Padding="0" BorderThickness="0" Click="TasksRail_Click">
+                        <Grid Width="56" Height="52">
+                            <Rectangle x:Name="TasksBar" Width="3" Height="20" RadiusX="2" RadiusY="2" HorizontalAlignment="Left" Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+                            <StackPanel VerticalAlignment="Center" Spacing="3">
+                                <FontIcon Glyph="&#xE73E;" FontSize="18" />
+                                <TextBlock x:Uid="Rail_Tasks" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <StackPanel Width="56" Height="52" Spacing="3" Padding="0,8" Opacity="0.4">
+                        <FontIcon Glyph="&#xE8A5;" FontSize="18" />
+                        <TextBlock x:Uid="Rail_Notes" FontSize="10" HorizontalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Width="56" Height="52" Spacing="3" Padding="0,8" Opacity="0.4">
+                        <FontIcon Glyph="&#xE787;" FontSize="18" />
+                        <TextBlock x:Uid="Rail_Calendar" FontSize="10" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Spacing="6" HorizontalAlignment="Center">
+                    <Button x:Name="SettingsRail" AutomationProperties.AutomationId="RailSettings" Width="56" Height="52" Padding="0" BorderThickness="0"
+                            Background="Transparent" Click="SettingsRail_Click">
+                        <Grid Width="56" Height="52">
+                            <Rectangle x:Name="SettingsBar" Width="3" Height="20" RadiusX="2" RadiusY="2" HorizontalAlignment="Left" Visibility="Collapsed"
+                                       Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+                            <StackPanel VerticalAlignment="Center" Spacing="3">
+                                <FontIcon Glyph="&#xE713;" FontSize="18" />
+                                <TextBlock x:Uid="Rail_Settings" FontSize="10" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                <Button x:Name="AccountButton" AutomationProperties.AutomationId="Account" Width="28" Height="28" Padding="0"
+                        CornerRadius="14" Background="#0067C0" Foreground="White" HorizontalAlignment="Center">
+                    <Button.Flyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem x:Name="SignOutItem" Click="SignOut_Click" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+                </StackPanel>
+            </Grid>
+
+            <Grid x:Name="Sidebar" Grid.Column="1" Padding="4,4,8,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ScrollViewer>
+                    <StackPanel>
+                        <Grid x:Name="Tiles" ColumnSpacing="6" RowSpacing="6">
+                            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                        </Grid>
+                        <TextBlock x:Uid="Side_Lists" Style="{StaticResource SectionText}" />
+                        <ListView x:Name="ListsView" SelectionMode="Single" IsItemClickEnabled="True" ItemClick="List_Click"
+                                  AutomationProperties.AutomationId="Lists">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="views:ListRow">
+                                    <Grid ColumnSpacing="10" Tag="{x:Bind Id}" RightTapped="List_RightTapped" Background="Transparent"
+                                          AllowDrop="True" DragOver="List_DragOver" Drop="List_Drop"
+                                          AutomationProperties.Name="{x:Bind Name}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="20" Height="20" CornerRadius="10" Background="{x:Bind Fill}">
+                                            <FontIcon Glyph="&#xE8FD;" FontSize="11" Foreground="White" />
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="2" Text="{x:Bind Count}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <Button Style="{StaticResource SideButton}" AutomationProperties.AutomationId="NewList" Click="NewList_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <FontIcon Glyph="&#xE710;" FontSize="14" />
+                                <TextBlock x:Uid="Side_NewList" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock x:Uid="Side_Tags" x:Name="TagsHeader" Style="{StaticResource SectionText}" />
+                        <ItemsRepeater x:Name="TagsView" Margin="10,0">
+                            <ItemsRepeater.Layout>
+                                <UniformGridLayout MinItemWidth="100" MinColumnSpacing="6" MinRowSpacing="6" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Button Content="{x:Bind}" Tag="{x:Bind}" Click="Tag_Click" FontSize="12" FontWeight="SemiBold" Padding="8,2" />
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                        <Button Style="{StaticResource SideButton}" Margin="0,8,0,0" AutomationProperties.AutomationId="Trash" Click="Trash_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                                <TextBlock x:Uid="Side_Trash" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Padding="10,8,10,0">
+                    <Ellipse x:Name="SyncDot" Width="8" Height="8" VerticalAlignment="Center" />
+                    <TextBlock x:Name="SyncText" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               AutomationProperties.AutomationId="SyncState" />
+                </StackPanel>
+            </Grid>
+
+            <Grid x:Name="Main" Grid.Column="2" Background="{ThemeResource LayerFillColorDefaultBrush}" CornerRadius="8,0,0,0"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1,1,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition /><ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="52" /><RowDefinition Height="Auto" /><RowDefinition /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid Padding="12,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <Button x:Name="NewTaskButton" AutomationProperties.AutomationId="NewTask" Style="{StaticResource AccentButtonStyle}" Click="NewTask_Click">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE710;" FontSize="13" />
+                                    <TextBlock x:Uid="Cmd_NewText" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="ShareButton" AutomationProperties.AutomationId="Share" Background="Transparent" BorderThickness="0" Click="Share_Click">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE72D;" FontSize="13" />
+                                    <TextBlock x:Uid="Cmd_ShareText" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="MoreButton" AutomationProperties.AutomationId="More" Background="Transparent" BorderThickness="0" Click="More_Click">
+                                <FontIcon Glyph="&#xE712;" FontSize="14" />
+                            </Button>
+                        </StackPanel>
+                        <ToggleButton x:Uid="Cmd_Details" x:Name="DetailsToggle" HorizontalAlignment="Right" IsChecked="True" Click="Details_Click"
+                                      Background="Transparent" BorderThickness="0">
+                            <FontIcon Glyph="&#xE90D;" FontSize="14" />
+                        </ToggleButton>
+                    </Grid>
+                    <StackPanel Grid.Row="1" Padding="24,16,24,0">
+                        <TextBlock x:Name="Heading" FontSize="28" FontWeight="SemiBold" AutomationProperties.HeadingLevel="Level1" />
+                        <TextBlock x:Name="Subheading" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Grid Grid.Row="2">
+                        <ListView x:Name="TasksView" Padding="24,4,24,4" SelectionMode="Single" AutomationProperties.AutomationId="Tasks"
+                                  ItemTemplateSelector="{StaticResource RowSelector}" SelectionChanged="Task_Selected"
+                                  DragItemsStarting="Tasks_DragStarting" DragItemsCompleted="Tasks_DragCompleted"
+                                  KeyDown="Tasks_KeyDown" RightTapped="Task_RightTapped">
+                            <ListView.Resources>
+                                <ResourceDictionary>
+                                    <ResourceDictionary.ThemeDictionaries>
+                                        <ResourceDictionary x:Key="Light">
+                                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#E3EFFD" />
+                                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#D8E8FB" />
+                                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#D8E8FB" />
+                                        </ResourceDictionary>
+                                        <ResourceDictionary x:Key="Dark">
+                                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#1F3A57" />
+                                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#254463" />
+                                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#254463" />
+                                        </ResourceDictionary>
+                                    </ResourceDictionary.ThemeDictionaries>
+                                    <CornerRadius x:Key="ListViewItemCornerRadius">6</CornerRadius>
+                                    <x:Boolean x:Key="ListViewItemSelectionIndicatorVisualEnabled">False</x:Boolean>
+                                </ResourceDictionary>
+                            </ListView.Resources>
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="MinHeight" Value="0" />
+                                    <Setter Property="Margin" Value="0,0,0,4" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                        </ListView>
+                        <ListView x:Name="TrashView" Padding="24,4" SelectionMode="None" Visibility="Collapsed">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="views:TrashRow">
+                                    <Grid Padding="14,8" ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{x:Bind Title}" />
+                                            <TextBlock Text="{x:Bind Left}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="{x:Bind Restore}" Tag="{x:Bind}" Click="Restore_Click" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <TextBlock x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Margin="24"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                    <InfoBar Grid.Row="2" x:Name="NoticeBar" Margin="24,0,24,6" VerticalAlignment="Bottom" IsClosable="True" Severity="Warning" />
+                    <InfoBar Grid.Row="3" x:Name="UndoBar" Margin="24,0,24,6" IsClosable="True">
+                        <InfoBar.ActionButton>
+                            <Button x:Name="UndoButton" Click="Undo_Click" />
+                        </InfoBar.ActionButton>
+                    </InfoBar>
+                    <Grid Grid.Row="4" x:Name="AddRow" Margin="24,0,24,16" Padding="14,4" ColumnSpacing="10" CornerRadius="6"
+                          Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                          BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE710;" FontSize="13" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBox x:Uid="Add_Box" x:Name="AddBox" Grid.Column="1" AutomationProperties.AutomationId="AddTask"
+                                 Background="Transparent" BorderThickness="0" KeyDown="Add_KeyDown" />
+                    </Grid>
+                </Grid>
+
+                <ScrollViewer Grid.Column="1" x:Name="Detail" Width="336" Padding="16" Visibility="Collapsed"
+                              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="1,0,0,0" Background="Transparent"
+                              AllowDrop="True" DragOver="Files_DragOver" Drop="Files_Drop">
+                    <StackPanel>
+                        <TextBox x:Uid="Detail_Title" x:Name="TitleBox" AutomationProperties.AutomationId="DetailTitle" FontSize="20" FontWeight="SemiBold" Background="Transparent" BorderThickness="0" Padding="0"
+                                 TextWrapping="Wrap" LostFocus="Title_LostFocus" KeyDown="Title_KeyDown" />
+                        <TextBox x:Uid="Detail_Notes" x:Name="NotesBox" AutomationProperties.AutomationId="DetailNotes" AcceptsReturn="True"
+                                 TextWrapping="Wrap" MaxHeight="160" Margin="0,4,0,0" FontSize="12" Background="Transparent" BorderThickness="0" Padding="0" MinHeight="0" LostFocus="Notes_LostFocus" />
+
+                        <TextBlock x:Uid="Detail_WhenHeader" Style="{StaticResource DetailHeader}" />
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid Style="{StaticResource CardRow}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE787;" FontSize="14" />
+                                    <TextBlock x:Uid="Detail_Date" Grid.Column="1" VerticalAlignment="Center" />
+                                    <CalendarDatePicker x:Name="DatePicker" Grid.Column="2" Width="150" DateChanged="Date_Changed" AutomationProperties.AutomationId="DetailDate" />
+                                </Grid>
+                                <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                <Grid Style="{StaticResource CardRow}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE823;" FontSize="14" />
+                                    <TextBlock x:Uid="Detail_Time" Grid.Column="1" VerticalAlignment="Center" />
+                                    <ComboBox x:Name="TimeBox" Grid.Column="2" Width="110" IsEditable="True" MaxDropDownHeight="300" SelectionChanged="Time_Changed" TextSubmitted="Time_Submitted" AutomationProperties.AutomationId="DetailTime" />
+                                </Grid>
+                                <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                <Grid Style="{StaticResource CardRow}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xEA8F;" FontSize="14" />
+                                    <TextBlock x:Uid="Detail_Urgent" Grid.Column="1" VerticalAlignment="Center" />
+                                    <ToggleSwitch x:Name="UrgentSwitch" Grid.Column="2" MinWidth="0" Toggled="Urgent_Toggled" AutomationProperties.AutomationId="DetailUrgent" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock x:Uid="Detail_RepeatHeader" Style="{StaticResource DetailHeader}" />
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid Style="{StaticResource CardRow}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE8EE;" FontSize="14" />
+                                    <TextBlock x:Uid="Detail_Repeat" Grid.Column="1" VerticalAlignment="Center" />
+                                    <ComboBox x:Name="RepeatBox" Grid.Column="2" MinWidth="110" SelectionChanged="Repeat_Changed" AutomationProperties.AutomationId="DetailRepeat" />
+                                </Grid>
+                                <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                <Grid Style="{StaticResource CardRow}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xEA8F;" FontSize="14" />
+                                    <TextBlock x:Uid="Detail_Early" Grid.Column="1" VerticalAlignment="Center" />
+                                    <ComboBox x:Name="EarlyBox" Grid.Column="2" MinWidth="110" SelectionChanged="Early_Changed" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock x:Uid="Detail_OrganizeHeader" Style="{StaticResource DetailHeader}" />
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid Style="{StaticResource CardRow}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE8FD;" FontSize="14" />
+                                    <TextBlock x:Uid="Detail_List" Grid.Column="1" VerticalAlignment="Center" />
+                                    <ComboBox x:Name="ListBox" Grid.Column="2" MinWidth="110" MaxWidth="160" DisplayMemberPath="Name" SelectionChanged="Move_Changed" />
+                                </Grid>
+                                <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                <Grid Style="{StaticResource CardRow}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE7C1;" FontSize="14" />
+                                    <TextBlock x:Uid="Detail_Priority" Grid.Column="1" VerticalAlignment="Center" />
+                                    <ComboBox x:Name="PriorityBox" Grid.Column="2" MinWidth="110" SelectionChanged="Priority_Changed" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel x:Name="SubtasksPanel">
+                            <TextBlock x:Uid="Detail_SubtasksHeader" Style="{StaticResource DetailHeader}" />
+                            <StackPanel x:Name="Subtasks" />
+                            <TextBox x:Uid="Detail_Subtask" x:Name="SubtaskBox" KeyDown="Subtask_KeyDown" AutomationProperties.AutomationId="AddSubtask" />
+                        </StackPanel>
+                        <TextBlock x:Uid="Detail_FilesHeader" Style="{StaticResource DetailHeader}" />
+                        <StackPanel x:Name="FileRows" Spacing="4" />
+                        <HyperlinkButton x:Name="AddFileButton" AutomationProperties.AutomationId="AddFile" Click="AddFile_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <FontIcon Glyph="&#xE723;" FontSize="14" />
+                                <TextBlock x:Uid="Detail_AddFile" TextWrapping="Wrap" MaxWidth="250" />
+                            </StackPanel>
+                        </HyperlinkButton>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+            <views:SettingsView x:Name="Settings" Grid.Column="1" Grid.ColumnSpan="2" Visibility="Collapsed" />
+        </Grid>
+    </Grid>
+</Page>

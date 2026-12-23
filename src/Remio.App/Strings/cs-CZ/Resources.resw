@@ -1,0 +1,241 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Server_Title.Text" xml:space="preserve"><value>Připojte se ke svému serveru</value></data>
+  <data name="Server_Lead.Text" xml:space="preserve"><value>remio ukládá data na vašem vlastním serveru. Adresu vám dá jeho správce.</value></data>
+  <data name="Server_Address.Header" xml:space="preserve"><value>Adresa serveru</value></data>
+  <data name="Server_Note.Text" xml:space="preserve"><value>Jen šifrované spojení (HTTPS). Aplikace si adresu pamatuje.</value></data>
+  <data name="Server_Continue.Content" xml:space="preserve"><value>Pokračovat</value></data>
+  <data name="Server_Help.Content" xml:space="preserve"><value>Nemáte server? Jak si ho nainstalovat</value></data>
+  <data name="Login_Title.Text" xml:space="preserve"><value>Vítejte zpátky</value></data>
+  <data name="Login_Lead.Text" xml:space="preserve"><value>Vaše úkoly a plány na vás čekají.</value></data>
+  <data name="Login_Email.Header" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Login_Email.PlaceholderText" xml:space="preserve"><value>vy@priklad.cz</value></data>
+  <data name="Login_Password.Header" xml:space="preserve"><value>Heslo</value></data>
+  <data name="Login_Forgot.Content" xml:space="preserve"><value>Zapomenuté heslo?</value></data>
+  <data name="Login_SignIn.Content" xml:space="preserve"><value>Přihlásit se</value></data>
+  <data name="Login_Or.Text" xml:space="preserve"><value>nebo</value></data>
+  <data name="Login_NoAccount.Text" xml:space="preserve"><value>Nemáte účet?</value></data>
+  <data name="Login_Register.Content" xml:space="preserve"><value>Vytvořit účet</value></data>
+  <data name="Login_Change.Content" xml:space="preserve"><value>Změnit</value></data>
+  <data name="Register_Title.Text" xml:space="preserve"><value>Vytvořte účet</value></data>
+  <data name="Register_Name.Header" xml:space="preserve"><value>Jméno</value></data>
+  <data name="Register_Email.Header" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Register_Password.Header" xml:space="preserve"><value>Heslo</value></data>
+  <data name="Register_Password.PlaceholderText" xml:space="preserve"><value>Aspoň 10 znaků</value></data>
+  <data name="Register_Create.Content" xml:space="preserve"><value>Vytvořit účet</value></data>
+  <data name="Register_Note.Text" xml:space="preserve"><value>Pokud server ověřuje e-mail, přihlásíte se po kliknutí na odkaz.</value></data>
+  <data name="Register_Back.Content" xml:space="preserve"><value>Zpět k přihlášení</value></data>
+  <data name="Art_Headline.Text" xml:space="preserve"><value>Nic důležitého vám neuteče.</value></data>
+  <data name="Art_Lead.Text" xml:space="preserve"><value>Úkoly, kalendář a poznámky na vašem vlastním serveru. Fungují i bez připojení.</value></data>
+  <data name="Art_Card1Title.Text" xml:space="preserve"><value>Zavolat zubaři</value></data>
+  <data name="Art_Card1Sub.Text" xml:space="preserve"><value>Naléhavá připomínka · 9:00</value></data>
+  <data name="Art_Card2Title.Text" xml:space="preserve"><value>Oběd s Janou</value></data>
+  <data name="Art_Card2Sub.Text" xml:space="preserve"><value>12:00 – 13:00 · Osobní</value></data>
+  <data name="Chip_Version" xml:space="preserve"><value>verze {0}</value></data>
+  <data name="Register_Server" xml:space="preserve"><value>Na serveru {0}</value></data>
+  <data name="Sign_With" xml:space="preserve"><value>Přihlásit se přes {0}</value></data>
+  <data name="Err_invalid_credentials" xml:space="preserve"><value>Nesprávný e-mail nebo heslo.</value></data>
+  <data name="Err_blocked" xml:space="preserve"><value>Tento účet je zablokovaný.</value></data>
+  <data name="Err_email_unverified" xml:space="preserve"><value>Nejdřív potvrďte e-mail odkazem, který vám přišel.</value></data>
+  <data name="Err_email_taken" xml:space="preserve"><value>Účet s tímto e-mailem už existuje.</value></data>
+  <data name="Err_registration_closed" xml:space="preserve"><value>Registrace je na tomto serveru vypnutá.</value></data>
+  <data name="Err_local_disabled" xml:space="preserve"><value>Přihlášení e-mailem a heslem je na tomto serveru vypnuté.</value></data>
+  <data name="Err_validation" xml:space="preserve"><value>Zkontrolujte údaje. Heslo musí mít aspoň 10 znaků.</value></data>
+  <data name="Err_rate" xml:space="preserve"><value>Příliš mnoho pokusů, zkuste to za minutu.</value></data>
+  <data name="Err_denied" xml:space="preserve"><value>Poskytovatel přihlášení přihlášení zamítl. Požádejte správce, aby váš účet povolil.</value></data>
+  <data name="Err_network" xml:space="preserve"><value>Server neodpovídá. Zkontrolujte adresu a připojení k internetu.</value></data>
+  <data name="Err_failed" xml:space="preserve"><value>Přihlášení se nepodařilo. Zkuste to znovu.</value></data>
+  <data name="Err_address_empty" xml:space="preserve"><value>Zadejte adresu svého serveru remio.</value></data>
+  <data name="Err_address_https" xml:space="preserve"><value>Adresa musí začínat https://. remio nepřijímá nešifrované spojení.</value></data>
+  <data name="Err_address_invalid" xml:space="preserve"><value>Tohle není platná adresa serveru.</value></data>
+  <data name="Err_no_method" xml:space="preserve"><value>Tento server nenabízí přihlášení z aplikace. Obraťte se na jeho správce.</value></data>
+  <data name="Note_verify" xml:space="preserve"><value>Na e-mail vám přišel odkaz k ověření. Po kliknutí se přihlaste.</value></data>
+  <data name="Note_setup" xml:space="preserve"><value>První účet na serveru bude administrátor.</value></data>
+  <data name="Note_forgot_sent" xml:space="preserve"><value>Pokud k adrese existuje účet, přišel na ni odkaz na nové heslo. Platí 24 hodin.</value></data>
+  <data name="Note_forgot_nomail" xml:space="preserve"><value>Tento server neposílá e-maily. O odkaz na nové heslo požádejte správce.</value></data>
+  <data name="Note_forgot_email" xml:space="preserve"><value>Nejdřív vyplňte e-mail, na který máte účet.</value></data>
+  <data name="Rail_Tasks.Text" xml:space="preserve"><value>Úkoly</value></data>
+  <data name="Rail_Notes.Text" xml:space="preserve"><value>Poznámky</value></data>
+  <data name="Rail_Calendar.Text" xml:space="preserve"><value>Kalendář</value></data>
+  <data name="Search_Box.PlaceholderText" xml:space="preserve"><value>Hledat v úkolech (Ctrl+K)</value></data>
+  <data name="Smart_Today" xml:space="preserve"><value>Dnes</value></data>
+  <data name="Smart_Scheduled" xml:space="preserve"><value>Naplánované</value></data>
+  <data name="Smart_All" xml:space="preserve"><value>Vše</value></data>
+  <data name="Smart_Urgent" xml:space="preserve"><value>Naléhavé</value></data>
+  <data name="Smart_Done" xml:space="preserve"><value>Vyřízené</value></data>
+  <data name="Side_Lists.Text" xml:space="preserve"><value>Moje seznamy</value></data>
+  <data name="Side_NewList.Text" xml:space="preserve"><value>Nový seznam</value></data>
+  <data name="Side_Tags.Text" xml:space="preserve"><value>Značky</value></data>
+  <data name="Side_Trash.Text" xml:space="preserve"><value>Nedávno smazané</value></data>
+  <data name="Trash_Title" xml:space="preserve"><value>Nedávno smazané</value></data>
+  <data name="Trash_Lead" xml:space="preserve"><value>Smazané seznamy a úkoly tu zůstanou 30 dní.</value></data>
+  <data name="Trash_Days" xml:space="preserve"><value>Natrvalo se smaže za {0} dní</value></data>
+  <data name="Trash_Restore" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="Trash_Empty" xml:space="preserve"><value>Nic smazaného.</value></data>
+  <data name="Cmd_NewText.Text" xml:space="preserve"><value>Nový úkol</value></data>
+  <data name="Cmd_Details.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zobrazit nebo skrýt podrobnosti</value></data>
+  <data name="Add_Box.PlaceholderText" xml:space="preserve"><value>Přidejte úkol, třeba „Dobít O2 zítra v 12 každý rok #live“ (Ctrl+N)</value></data>
+  <data name="Group_Overdue" xml:space="preserve"><value>Po termínu</value></data>
+  <data name="Group_Today" xml:space="preserve"><value>Dnes</value></data>
+  <data name="Group_Later" xml:space="preserve"><value>Později</value></data>
+  <data name="Group_Done" xml:space="preserve"><value>Hotovo</value></data>
+  <data name="Date_Long" xml:space="preserve"><value>dddd d. MMMM</value></data>
+  <data name="Date_Today" xml:space="preserve"><value>Dnes</value></data>
+  <data name="Date_Yesterday" xml:space="preserve"><value>Včera</value></data>
+  <data name="Date_Tomorrow" xml:space="preserve"><value>Zítra</value></data>
+  <data name="Tasks_one" xml:space="preserve"><value>{0} úkol</value></data>
+  <data name="Tasks_few" xml:space="preserve"><value>{0} úkoly</value></data>
+  <data name="Tasks_many" xml:space="preserve"><value>{0} úkolů</value></data>
+  <data name="Done_one" xml:space="preserve"><value>{0} vyřízený</value></data>
+  <data name="Done_few" xml:space="preserve"><value>{0} vyřízené</value></data>
+  <data name="Done_many" xml:space="preserve"><value>{0} vyřízených</value></data>
+  <data name="Meta_Urgent" xml:space="preserve"><value>Naléhavé</value></data>
+  <data name="Meta_Flagged" xml:space="preserve"><value>Označeno</value></data>
+  <data name="Repeat_none" xml:space="preserve"><value>Nikdy</value></data>
+  <data name="Repeat_day" xml:space="preserve"><value>Každý den</value></data>
+  <data name="Repeat_week" xml:space="preserve"><value>Každý týden</value></data>
+  <data name="Repeat_biweek" xml:space="preserve"><value>Každé 2 týdny</value></data>
+  <data name="Repeat_month" xml:space="preserve"><value>Každý měsíc</value></data>
+  <data name="Repeat_year" xml:space="preserve"><value>Každý rok</value></data>
+  <data name="Repeat_custom" xml:space="preserve"><value>Vlastní</value></data>
+  <data name="Early_0" xml:space="preserve"><value>Nikdy</value></data>
+  <data name="Early_5" xml:space="preserve"><value>5 minut</value></data>
+  <data name="Early_15" xml:space="preserve"><value>15 minut</value></data>
+  <data name="Early_30" xml:space="preserve"><value>30 minut</value></data>
+  <data name="Early_60" xml:space="preserve"><value>1 hodinu</value></data>
+  <data name="Early_1440" xml:space="preserve"><value>1 den</value></data>
+  <data name="Priority_0" xml:space="preserve"><value>Žádná</value></data>
+  <data name="Priority_1" xml:space="preserve"><value>Nízká</value></data>
+  <data name="Priority_2" xml:space="preserve"><value>Střední</value></data>
+  <data name="Priority_3" xml:space="preserve"><value>Vysoká</value></data>
+  <data name="Detail_Title.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Název úkolu</value></data>
+  <data name="Detail_Notes.PlaceholderText" xml:space="preserve"><value>Poznámky</value></data>
+  <data name="Detail_WhenHeader.Text" xml:space="preserve"><value>Datum a čas</value></data>
+  <data name="Detail_Date.Text" xml:space="preserve"><value>Datum</value></data>
+  <data name="Detail_Time.Text" xml:space="preserve"><value>Čas</value></data>
+  <data name="Detail_Urgent.Text" xml:space="preserve"><value>Naléhavé</value></data>
+  <data name="Detail_RepeatHeader.Text" xml:space="preserve"><value>Opakování a upozornění</value></data>
+  <data name="Detail_Repeat.Text" xml:space="preserve"><value>Opakování</value></data>
+  <data name="Detail_Early.Text" xml:space="preserve"><value>Předem</value></data>
+  <data name="Detail_OrganizeHeader.Text" xml:space="preserve"><value>Uspořádání</value></data>
+  <data name="Detail_List.Text" xml:space="preserve"><value>Seznam</value></data>
+  <data name="Detail_Priority.Text" xml:space="preserve"><value>Priorita</value></data>
+  <data name="Detail_SubtasksHeader.Text" xml:space="preserve"><value>Podúkoly</value></data>
+  <data name="Detail_Subtask.PlaceholderText" xml:space="preserve"><value>Přidat podúkol</value></data>
+  <data name="Menu_Done" xml:space="preserve"><value>Označit jako dokončený</value></data>
+  <data name="Menu_Reopen" xml:space="preserve"><value>Označit jako nedokončený</value></data>
+  <data name="Menu_Edit" xml:space="preserve"><value>Upravit</value></data>
+  <data name="Menu_Flag" xml:space="preserve"><value>Označit</value></data>
+  <data name="Menu_Unflag" xml:space="preserve"><value>Zrušit označení</value></data>
+  <data name="Menu_Priority" xml:space="preserve"><value>Priorita</value></data>
+  <data name="Menu_Up" xml:space="preserve"><value>Posunout nahoru</value></data>
+  <data name="Menu_Down" xml:space="preserve"><value>Posunout dolů</value></data>
+  <data name="Menu_Delete" xml:space="preserve"><value>Smazat</value></data>
+  <data name="Menu_AllDone" xml:space="preserve"><value>Označit vše jako dokončené</value></data>
+  <data name="Menu_DeleteList" xml:space="preserve"><value>Smazat seznam</value></data>
+  <data name="Undo_Deleted" xml:space="preserve"><value>Úkol „{0}“ je smazaný</value></data>
+  <data name="Undo_Button" xml:space="preserve"><value>Vrátit (Ctrl+Z)</value></data>
+  <data name="Empty_Tasks" xml:space="preserve"><value>Žádné úkoly.</value></data>
+  <data name="Empty_NoList" xml:space="preserve"><value>Vytvořte seznam v postranním panelu a přidejte do něj úkoly.</value></data>
+  <data name="Dialog_NewList" xml:space="preserve"><value>Nový seznam</value></data>
+  <data name="Dialog_EditList" xml:space="preserve"><value>Upravit seznam</value></data>
+  <data name="Dialog_ListName" xml:space="preserve"><value>Název seznamu</value></data>
+  <data name="Dialog_Add" xml:space="preserve"><value>Vytvořit</value></data>
+  <data name="Dialog_Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Dialog_DeleteList" xml:space="preserve"><value>Smazat seznam „{0}“? Seznam i s úkoly najdete 30 dní v Nedávno smazaných.</value></data>
+  <data name="Dialog_SignOut" xml:space="preserve"><value>Odhlásit se</value></data>
+  <data name="Dialog_SignOutText" xml:space="preserve"><value>Odhlášení smaže vaše data z tohoto počítače, i změny, které ještě nejsou odeslané.</value></data>
+  <data name="Sync_Idle" xml:space="preserve"><value>Synchronizováno</value></data>
+  <data name="Sync_Syncing" xml:space="preserve"><value>Synchronizuji…</value></data>
+  <data name="Sync_Offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Sync_Failed" xml:space="preserve"><value>Synchronizace selhala</value></data>
+  <data name="Sync_Auth" xml:space="preserve"><value>Přihlaste se znovu</value></data>
+  <data name="Rail_Settings.Text" xml:space="preserve"><value>Nastavení</value></data>
+<data name="Cmd_ShareText.Text" xml:space="preserve"><value>Sdílet</value></data>
+<data name="Cmd_More" xml:space="preserve"><value>Další možnosti</value></data>
+<data name="Menu_Share" xml:space="preserve"><value>Sdílet</value></data>
+<data name="Menu_Window" xml:space="preserve"><value>Otevřít v novém okně</value></data>
+<data name="Menu_Leave" xml:space="preserve"><value>Opustit seznam</value></data>
+<data name="Dialog_Leave" xml:space="preserve"><value>Opustit seznam „{0}“? Zmizí ze všech vašich zařízení.</value></data>
+<data name="Share_Title" xml:space="preserve"><value>Sdílet seznam {0}</value></data>
+<data name="Share_Add" xml:space="preserve"><value>Přidat člověka</value></data>
+<data name="Share_Placeholder" xml:space="preserve"><value>Jméno</value></data>
+<data name="Share_Note" xml:space="preserve"><value>Lidé na tomto serveru seznam uvidí hned.</value></data>
+<data name="Share_You" xml:space="preserve"><value>{0} (vy)</value></data>
+<data name="Share_Owner" xml:space="preserve"><value>Vlastník</value></data>
+<data name="Share_Member" xml:space="preserve"><value>Člen</value></data>
+<data name="Share_Remove" xml:space="preserve"><value>Odebrat</value></data>
+<data name="Share_Done" xml:space="preserve"><value>Hotovo</value></data>
+<data name="Share_Offline" xml:space="preserve"><value>Sdílení potřebuje připojení k serveru.</value></data>
+<data name="Share_Failed" xml:space="preserve"><value>Nepodařilo se to. Zkuste to znovu.</value></data>
+<data name="Detail_FilesHeader.Text" xml:space="preserve"><value>Přílohy</value></data>
+<data name="Detail_AddFile.Text" xml:space="preserve"><value>Přidat soubor nebo ho sem přetáhnout</value></data>
+<data name="File_Remove" xml:space="preserve"><value>Odebrat</value></data>
+<data name="File_Waiting" xml:space="preserve"><value>čeká na odeslání</value></data>
+<data name="File_OpenFailed" xml:space="preserve"><value>Soubor „{0}“ se nepodařilo stáhnout. Zkontrolujte připojení.</value></data>
+<data name="File_Refused" xml:space="preserve"><value>Server soubor „{0}“ nepřijal, nejspíš je moc velký.</value></data>
+<data name="File_MoveFailed" xml:space="preserve"><value>Úkol se nepodařilo přesunout: přílohy zatím nejsou v tomto počítači.</value></data>
+<data name="Toast_Done" xml:space="preserve"><value>Hotovo</value></data>
+<data name="Toast_Snooze" xml:space="preserve"><value>Odložit</value></data>
+<data name="Snooze_5" xml:space="preserve"><value>5 minut</value></data>
+<data name="Snooze_10" xml:space="preserve"><value>10 minut</value></data>
+<data name="Snooze_30" xml:space="preserve"><value>30 minut</value></data>
+<data name="Snooze_60" xml:space="preserve"><value>1 hodinu</value></data>
+<data name="Snooze_tomorrow" xml:space="preserve"><value>Zítra ráno</value></data>
+<data name="Settings_Title" xml:space="preserve"><value>Nastavení</value></data>
+<data name="Settings_General" xml:space="preserve"><value>Obecné</value></data>
+<data name="Settings_Account" xml:space="preserve"><value>Účet</value></data>
+<data name="Settings_Reminders" xml:space="preserve"><value>Připomínky</value></data>
+<data name="Settings_Sync" xml:space="preserve"><value>Synchronizace</value></data>
+<data name="Settings_QuickHeader" xml:space="preserve"><value>Rychlé zadání</value></data>
+<data name="Settings_DefaultList" xml:space="preserve"><value>Seznam pro nové úkoly</value></data>
+<data name="Settings_DefaultListSub" xml:space="preserve"><value>Když text žádný neurčí</value></data>
+<data name="Settings_About" xml:space="preserve"><value>remio {0}</value></data>
+<data name="Settings_Profile" xml:space="preserve"><value>Profil</value></data>
+<data name="Settings_Rename" xml:space="preserve"><value>Upravit jméno</value></data>
+<data name="Settings_Name" xml:space="preserve"><value>Jméno</value></data>
+<data name="Settings_Password" xml:space="preserve"><value>Heslo</value></data>
+<data name="Settings_PasswordSub" xml:space="preserve"><value>Po změně se odhlásí ostatní zařízení</value></data>
+<data name="Settings_ChangePassword" xml:space="preserve"><value>Změnit heslo</value></data>
+<data name="Settings_Current" xml:space="preserve"><value>Současné heslo</value></data>
+<data name="Settings_New" xml:space="preserve"><value>Nové heslo (aspoň 10 znaků)</value></data>
+<data name="Settings_PasswordDone" xml:space="preserve"><value>Heslo je změněné.</value></data>
+<data name="Settings_Session" xml:space="preserve"><value>Relace</value></data>
+<data name="Settings_SignOutSub" xml:space="preserve"><value>Data na tomto počítači se smažou</value></data>
+<data name="Settings_Danger" xml:space="preserve"><value>Nebezpečná zóna</value></data>
+<data name="Settings_Delete" xml:space="preserve"><value>Smazat účet</value></data>
+<data name="Settings_DeleteSub" xml:space="preserve"><value>Sdílené seznamy přejdou na člena. Nejde to vrátit.</value></data>
+<data name="Settings_DeleteText" xml:space="preserve"><value>Účet a jeho data se na serveru natrvalo smažou. Potvrďte to heslem. Účet bez hesla (přihlášení přes poskytovatele) pole nechá prázdné.</value></data>
+<data name="Settings_WrongPassword" xml:space="preserve"><value>Nesprávné heslo.</value></data>
+<data name="Settings_Notifications" xml:space="preserve"><value>Oznámení</value></data>
+<data name="Settings_WindowsNotifications" xml:space="preserve"><value>Oznámení Windows</value></data>
+<data name="Settings_Allowed" xml:space="preserve"><value>Povolená</value></data>
+<data name="Settings_Blocked" xml:space="preserve"><value>Vypnutá, připomínky nebudou zvonit</value></data>
+<data name="Settings_OpenWindows" xml:space="preserve"><value>Otevřít Nastavení Windows</value></data>
+<data name="Settings_Sound" xml:space="preserve"><value>Zvuk naléhavých připomínek</value></data>
+<data name="Settings_SoundSub" xml:space="preserve"><value>Hraje, dokud oznámení nezavřete nebo neodložíte</value></data>
+<data name="Settings_SoundName" xml:space="preserve"><value>Budík {0}</value></data>
+<data name="Settings_Play" xml:space="preserve"><value>Přehrát</value></data>
+<data name="Settings_Defaults" xml:space="preserve"><value>Výchozí hodnoty</value></data>
+<data name="Settings_AllDay" xml:space="preserve"><value>Celodenní úkoly</value></data>
+<data name="Settings_AllDaySub" xml:space="preserve"><value>Čas připomínky</value></data>
+<data name="Settings_Snooze" xml:space="preserve"><value>Odložit o</value></data>
+<data name="Settings_SnoozeSub" xml:space="preserve"><value>Výchozí volba v oznámení</value></data>
+<data name="Settings_State" xml:space="preserve"><value>Stav</value></data>
+<data name="Settings_LastSync" xml:space="preserve"><value>Naposledy synchronizováno {0}</value></data>
+<data name="Settings_Never" xml:space="preserve"><value>Zatím nesynchronizováno</value></data>
+<data name="Settings_Pending" xml:space="preserve"><value>Čeká na odeslání: {0}</value></data>
+<data name="Settings_SyncNow" xml:space="preserve"><value>Synchronizovat teď</value></data>
+<data name="Settings_Server" xml:space="preserve"><value>Server</value></data>
+<data name="Settings_ServerSub" xml:space="preserve"><value>Data jsou uložená i v tomto počítači</value></data>
+<data name="Settings_Copy" xml:space="preserve"><value>Kopírovat adresu</value></data>
+<data name="Settings_Diagnostics" xml:space="preserve"><value>Diagnostika</value></data>
+<data name="Settings_DiagnosticsSub" xml:space="preserve"><value>Protokol synchronizace bez obsahu úkolů</value></data>
+<data name="Settings_SaveLog" xml:space="preserve"><value>Uložit protokol</value></data>
+<data name="Settings_Offline" xml:space="preserve"><value>Teď to nejde, server neodpovídá.</value></data>
+</root>

@@ -1,0 +1,241 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Server_Title.Text" xml:space="preserve"><value>Connect to your server</value></data>
+  <data name="Server_Lead.Text" xml:space="preserve"><value>remio keeps your data on your own server. Its administrator gives you the address.</value></data>
+  <data name="Server_Address.Header" xml:space="preserve"><value>Server address</value></data>
+  <data name="Server_Note.Text" xml:space="preserve"><value>Encrypted connection only (HTTPS). The app remembers the address.</value></data>
+  <data name="Server_Continue.Content" xml:space="preserve"><value>Continue</value></data>
+  <data name="Server_Help.Content" xml:space="preserve"><value>No server? How to install one</value></data>
+  <data name="Login_Title.Text" xml:space="preserve"><value>Welcome back</value></data>
+  <data name="Login_Lead.Text" xml:space="preserve"><value>Your tasks and plans are waiting.</value></data>
+  <data name="Login_Email.Header" xml:space="preserve"><value>Email</value></data>
+  <data name="Login_Email.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="Login_Password.Header" xml:space="preserve"><value>Password</value></data>
+  <data name="Login_Forgot.Content" xml:space="preserve"><value>Forgot password?</value></data>
+  <data name="Login_SignIn.Content" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Login_Or.Text" xml:space="preserve"><value>or</value></data>
+  <data name="Login_NoAccount.Text" xml:space="preserve"><value>No account?</value></data>
+  <data name="Login_Register.Content" xml:space="preserve"><value>Create account</value></data>
+  <data name="Login_Change.Content" xml:space="preserve"><value>Change</value></data>
+  <data name="Register_Title.Text" xml:space="preserve"><value>Create account</value></data>
+  <data name="Register_Name.Header" xml:space="preserve"><value>Name</value></data>
+  <data name="Register_Email.Header" xml:space="preserve"><value>Email</value></data>
+  <data name="Register_Password.Header" xml:space="preserve"><value>Password</value></data>
+  <data name="Register_Password.PlaceholderText" xml:space="preserve"><value>At least 10 characters</value></data>
+  <data name="Register_Create.Content" xml:space="preserve"><value>Create account</value></data>
+  <data name="Register_Note.Text" xml:space="preserve"><value>If the server confirms emails, you can sign in after clicking the link.</value></data>
+  <data name="Register_Back.Content" xml:space="preserve"><value>Back to sign in</value></data>
+  <data name="Art_Headline.Text" xml:space="preserve"><value>Nothing important gets past you.</value></data>
+  <data name="Art_Lead.Text" xml:space="preserve"><value>Tasks, calendar and notes on your own server. They work offline too.</value></data>
+  <data name="Art_Card1Title.Text" xml:space="preserve"><value>Call the dentist</value></data>
+  <data name="Art_Card1Sub.Text" xml:space="preserve"><value>Urgent reminder · 9:00</value></data>
+  <data name="Art_Card2Title.Text" xml:space="preserve"><value>Lunch with Jana</value></data>
+  <data name="Art_Card2Sub.Text" xml:space="preserve"><value>12:00 – 13:00 · Personal</value></data>
+  <data name="Chip_Version" xml:space="preserve"><value>version {0}</value></data>
+  <data name="Register_Server" xml:space="preserve"><value>On the server {0}</value></data>
+  <data name="Sign_With" xml:space="preserve"><value>Sign in with {0}</value></data>
+  <data name="Err_invalid_credentials" xml:space="preserve"><value>Wrong email or password.</value></data>
+  <data name="Err_blocked" xml:space="preserve"><value>This account is blocked.</value></data>
+  <data name="Err_email_unverified" xml:space="preserve"><value>Confirm your email with the link we sent you first.</value></data>
+  <data name="Err_email_taken" xml:space="preserve"><value>An account with this email already exists.</value></data>
+  <data name="Err_registration_closed" xml:space="preserve"><value>Registration is turned off on this server.</value></data>
+  <data name="Err_local_disabled" xml:space="preserve"><value>Signing in with email and password is turned off on this server.</value></data>
+  <data name="Err_validation" xml:space="preserve"><value>Check the details. The password needs at least 10 characters.</value></data>
+  <data name="Err_rate" xml:space="preserve"><value>Too many attempts, try again in a minute.</value></data>
+  <data name="Err_denied" xml:space="preserve"><value>The sign-in provider refused the sign-in. Ask the administrator to allow your account.</value></data>
+  <data name="Err_network" xml:space="preserve"><value>The server does not answer. Check the address and your internet connection.</value></data>
+  <data name="Err_failed" xml:space="preserve"><value>Signing in failed. Try again.</value></data>
+  <data name="Err_address_empty" xml:space="preserve"><value>Enter the address of your remio server.</value></data>
+  <data name="Err_address_https" xml:space="preserve"><value>The address must start with https://. remio does not accept unencrypted connections.</value></data>
+  <data name="Err_address_invalid" xml:space="preserve"><value>This is not a valid server address.</value></data>
+  <data name="Err_no_method" xml:space="preserve"><value>This server offers no way to sign in from the app. Contact its administrator.</value></data>
+  <data name="Note_verify" xml:space="preserve"><value>We sent you a confirmation link. Open it, then sign in.</value></data>
+  <data name="Note_setup" xml:space="preserve"><value>The first account on the server becomes its administrator.</value></data>
+  <data name="Note_forgot_sent" xml:space="preserve"><value>If the address has an account, a link to set a new password is on its way. It is valid for 24 hours.</value></data>
+  <data name="Note_forgot_nomail" xml:space="preserve"><value>This server sends no emails. Ask its administrator for a link to set a new password.</value></data>
+  <data name="Note_forgot_email" xml:space="preserve"><value>Fill in the email of your account first.</value></data>
+  <data name="Rail_Tasks.Text" xml:space="preserve"><value>Tasks</value></data>
+  <data name="Rail_Notes.Text" xml:space="preserve"><value>Notes</value></data>
+  <data name="Rail_Calendar.Text" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Search_Box.PlaceholderText" xml:space="preserve"><value>Search tasks (Ctrl+K)</value></data>
+  <data name="Smart_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Smart_Scheduled" xml:space="preserve"><value>Scheduled</value></data>
+  <data name="Smart_All" xml:space="preserve"><value>All</value></data>
+  <data name="Smart_Urgent" xml:space="preserve"><value>Urgent</value></data>
+  <data name="Smart_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Side_Lists.Text" xml:space="preserve"><value>My lists</value></data>
+  <data name="Side_NewList.Text" xml:space="preserve"><value>New list</value></data>
+  <data name="Side_Tags.Text" xml:space="preserve"><value>Tags</value></data>
+  <data name="Side_Trash.Text" xml:space="preserve"><value>Recently deleted</value></data>
+  <data name="Trash_Title" xml:space="preserve"><value>Recently deleted</value></data>
+  <data name="Trash_Lead" xml:space="preserve"><value>Deleted lists and tasks stay here for 30 days.</value></data>
+  <data name="Trash_Days" xml:space="preserve"><value>Deleted for good in {0} days</value></data>
+  <data name="Trash_Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="Trash_Empty" xml:space="preserve"><value>Nothing deleted.</value></data>
+  <data name="Cmd_NewText.Text" xml:space="preserve"><value>New task</value></data>
+  <data name="Cmd_Details.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Show or hide details</value></data>
+  <data name="Add_Box.PlaceholderText" xml:space="preserve"><value>Add a task, e.g. “Top up phone tomorrow at 12 every year #live” (Ctrl+N)</value></data>
+  <data name="Group_Overdue" xml:space="preserve"><value>Overdue</value></data>
+  <data name="Group_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Group_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Group_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Date_Long" xml:space="preserve"><value>dddd, MMMM d</value></data>
+  <data name="Date_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Date_Yesterday" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="Date_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="Tasks_one" xml:space="preserve"><value>{0} task</value></data>
+  <data name="Tasks_few" xml:space="preserve"><value>{0} tasks</value></data>
+  <data name="Tasks_many" xml:space="preserve"><value>{0} tasks</value></data>
+  <data name="Done_one" xml:space="preserve"><value>{0} done</value></data>
+  <data name="Done_few" xml:space="preserve"><value>{0} done</value></data>
+  <data name="Done_many" xml:space="preserve"><value>{0} done</value></data>
+  <data name="Meta_Urgent" xml:space="preserve"><value>Urgent</value></data>
+  <data name="Meta_Flagged" xml:space="preserve"><value>Flagged</value></data>
+  <data name="Repeat_none" xml:space="preserve"><value>Never</value></data>
+  <data name="Repeat_day" xml:space="preserve"><value>Daily</value></data>
+  <data name="Repeat_week" xml:space="preserve"><value>Weekly</value></data>
+  <data name="Repeat_biweek" xml:space="preserve"><value>Every 2 weeks</value></data>
+  <data name="Repeat_month" xml:space="preserve"><value>Monthly</value></data>
+  <data name="Repeat_year" xml:space="preserve"><value>Yearly</value></data>
+  <data name="Repeat_custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Early_0" xml:space="preserve"><value>Never</value></data>
+  <data name="Early_5" xml:space="preserve"><value>5 minutes</value></data>
+  <data name="Early_15" xml:space="preserve"><value>15 minutes</value></data>
+  <data name="Early_30" xml:space="preserve"><value>30 minutes</value></data>
+  <data name="Early_60" xml:space="preserve"><value>1 hour</value></data>
+  <data name="Early_1440" xml:space="preserve"><value>1 day</value></data>
+  <data name="Priority_0" xml:space="preserve"><value>None</value></data>
+  <data name="Priority_1" xml:space="preserve"><value>Low</value></data>
+  <data name="Priority_2" xml:space="preserve"><value>Medium</value></data>
+  <data name="Priority_3" xml:space="preserve"><value>High</value></data>
+  <data name="Detail_Title.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Task title</value></data>
+  <data name="Detail_Notes.PlaceholderText" xml:space="preserve"><value>Notes</value></data>
+  <data name="Detail_WhenHeader.Text" xml:space="preserve"><value>Date and time</value></data>
+  <data name="Detail_Date.Text" xml:space="preserve"><value>Date</value></data>
+  <data name="Detail_Time.Text" xml:space="preserve"><value>Time</value></data>
+  <data name="Detail_Urgent.Text" xml:space="preserve"><value>Urgent</value></data>
+  <data name="Detail_RepeatHeader.Text" xml:space="preserve"><value>Repeat and reminders</value></data>
+  <data name="Detail_Repeat.Text" xml:space="preserve"><value>Repeat</value></data>
+  <data name="Detail_Early.Text" xml:space="preserve"><value>Early reminder</value></data>
+  <data name="Detail_OrganizeHeader.Text" xml:space="preserve"><value>Organise</value></data>
+  <data name="Detail_List.Text" xml:space="preserve"><value>List</value></data>
+  <data name="Detail_Priority.Text" xml:space="preserve"><value>Priority</value></data>
+  <data name="Detail_SubtasksHeader.Text" xml:space="preserve"><value>Subtasks</value></data>
+  <data name="Detail_Subtask.PlaceholderText" xml:space="preserve"><value>Add subtask</value></data>
+  <data name="Menu_Done" xml:space="preserve"><value>Mark as done</value></data>
+  <data name="Menu_Reopen" xml:space="preserve"><value>Mark as not done</value></data>
+  <data name="Menu_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Menu_Flag" xml:space="preserve"><value>Flag</value></data>
+  <data name="Menu_Unflag" xml:space="preserve"><value>Unflag</value></data>
+  <data name="Menu_Priority" xml:space="preserve"><value>Priority</value></data>
+  <data name="Menu_Up" xml:space="preserve"><value>Move up</value></data>
+  <data name="Menu_Down" xml:space="preserve"><value>Move down</value></data>
+  <data name="Menu_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Menu_AllDone" xml:space="preserve"><value>Mark all as done</value></data>
+  <data name="Menu_DeleteList" xml:space="preserve"><value>Delete list</value></data>
+  <data name="Undo_Deleted" xml:space="preserve"><value>Task “{0}” deleted</value></data>
+  <data name="Undo_Button" xml:space="preserve"><value>Undo (Ctrl+Z)</value></data>
+  <data name="Empty_Tasks" xml:space="preserve"><value>No tasks.</value></data>
+  <data name="Empty_NoList" xml:space="preserve"><value>Create a list in the sidebar, then add tasks to it.</value></data>
+  <data name="Dialog_NewList" xml:space="preserve"><value>New list</value></data>
+  <data name="Dialog_EditList" xml:space="preserve"><value>Edit list</value></data>
+  <data name="Dialog_ListName" xml:space="preserve"><value>List name</value></data>
+  <data name="Dialog_Add" xml:space="preserve"><value>Create</value></data>
+  <data name="Dialog_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Dialog_DeleteList" xml:space="preserve"><value>Delete the list “{0}”? You can restore it with its tasks from Recently deleted for 30 days.</value></data>
+  <data name="Dialog_SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Dialog_SignOutText" xml:space="preserve"><value>Signing out removes your data from this computer, including changes not sent yet.</value></data>
+  <data name="Sync_Idle" xml:space="preserve"><value>Synced</value></data>
+  <data name="Sync_Syncing" xml:space="preserve"><value>Syncing…</value></data>
+  <data name="Sync_Offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Sync_Failed" xml:space="preserve"><value>Sync failed</value></data>
+  <data name="Sync_Auth" xml:space="preserve"><value>Sign in again</value></data>
+  <data name="Rail_Settings.Text" xml:space="preserve"><value>Settings</value></data>
+<data name="Cmd_ShareText.Text" xml:space="preserve"><value>Share</value></data>
+<data name="Cmd_More" xml:space="preserve"><value>More options</value></data>
+<data name="Menu_Share" xml:space="preserve"><value>Share</value></data>
+<data name="Menu_Window" xml:space="preserve"><value>Open in new window</value></data>
+<data name="Menu_Leave" xml:space="preserve"><value>Leave list</value></data>
+<data name="Dialog_Leave" xml:space="preserve"><value>Leave the list “{0}”? It disappears from all your devices.</value></data>
+<data name="Share_Title" xml:space="preserve"><value>Share list {0}</value></data>
+<data name="Share_Add" xml:space="preserve"><value>Add a person</value></data>
+<data name="Share_Placeholder" xml:space="preserve"><value>Name</value></data>
+<data name="Share_Note" xml:space="preserve"><value>People on this server see the list right away.</value></data>
+<data name="Share_You" xml:space="preserve"><value>{0} (you)</value></data>
+<data name="Share_Owner" xml:space="preserve"><value>Owner</value></data>
+<data name="Share_Member" xml:space="preserve"><value>Member</value></data>
+<data name="Share_Remove" xml:space="preserve"><value>Remove</value></data>
+<data name="Share_Done" xml:space="preserve"><value>Done</value></data>
+<data name="Share_Offline" xml:space="preserve"><value>Sharing needs a connection to the server.</value></data>
+<data name="Share_Failed" xml:space="preserve"><value>That did not work. Try again.</value></data>
+<data name="Detail_FilesHeader.Text" xml:space="preserve"><value>Attachments</value></data>
+<data name="Detail_AddFile.Text" xml:space="preserve"><value>Add a file or drag it here</value></data>
+<data name="File_Remove" xml:space="preserve"><value>Remove</value></data>
+<data name="File_Waiting" xml:space="preserve"><value>waiting to upload</value></data>
+<data name="File_OpenFailed" xml:space="preserve"><value>Could not download “{0}”. Check your connection.</value></data>
+<data name="File_Refused" xml:space="preserve"><value>The server refused “{0}”, it is probably too large.</value></data>
+<data name="File_MoveFailed" xml:space="preserve"><value>Could not move the task: its attachments are not on this computer yet.</value></data>
+<data name="Toast_Done" xml:space="preserve"><value>Done</value></data>
+<data name="Toast_Snooze" xml:space="preserve"><value>Snooze</value></data>
+<data name="Snooze_5" xml:space="preserve"><value>5 minutes</value></data>
+<data name="Snooze_10" xml:space="preserve"><value>10 minutes</value></data>
+<data name="Snooze_30" xml:space="preserve"><value>30 minutes</value></data>
+<data name="Snooze_60" xml:space="preserve"><value>1 hour</value></data>
+<data name="Snooze_tomorrow" xml:space="preserve"><value>Tomorrow morning</value></data>
+<data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+<data name="Settings_General" xml:space="preserve"><value>General</value></data>
+<data name="Settings_Account" xml:space="preserve"><value>Account</value></data>
+<data name="Settings_Reminders" xml:space="preserve"><value>Reminders</value></data>
+<data name="Settings_Sync" xml:space="preserve"><value>Sync</value></data>
+<data name="Settings_QuickHeader" xml:space="preserve"><value>Quick entry</value></data>
+<data name="Settings_DefaultList" xml:space="preserve"><value>List for new tasks</value></data>
+<data name="Settings_DefaultListSub" xml:space="preserve"><value>When the text names none</value></data>
+<data name="Settings_About" xml:space="preserve"><value>remio {0}</value></data>
+<data name="Settings_Profile" xml:space="preserve"><value>Profile</value></data>
+<data name="Settings_Rename" xml:space="preserve"><value>Edit name</value></data>
+<data name="Settings_Name" xml:space="preserve"><value>Name</value></data>
+<data name="Settings_Password" xml:space="preserve"><value>Password</value></data>
+<data name="Settings_PasswordSub" xml:space="preserve"><value>Changing it signs out other devices</value></data>
+<data name="Settings_ChangePassword" xml:space="preserve"><value>Change password</value></data>
+<data name="Settings_Current" xml:space="preserve"><value>Current password</value></data>
+<data name="Settings_New" xml:space="preserve"><value>New password (at least 10 characters)</value></data>
+<data name="Settings_PasswordDone" xml:space="preserve"><value>The password is changed.</value></data>
+<data name="Settings_Session" xml:space="preserve"><value>Session</value></data>
+<data name="Settings_SignOutSub" xml:space="preserve"><value>Data on this computer is erased</value></data>
+<data name="Settings_Danger" xml:space="preserve"><value>Danger zone</value></data>
+<data name="Settings_Delete" xml:space="preserve"><value>Delete account</value></data>
+<data name="Settings_DeleteSub" xml:space="preserve"><value>Shared lists pass to a member. This cannot be undone.</value></data>
+<data name="Settings_DeleteText" xml:space="preserve"><value>The account and its data are permanently deleted from the server. Confirm with your password. Leave it empty for an account without one.</value></data>
+<data name="Settings_WrongPassword" xml:space="preserve"><value>Wrong password.</value></data>
+<data name="Settings_Notifications" xml:space="preserve"><value>Notifications</value></data>
+<data name="Settings_WindowsNotifications" xml:space="preserve"><value>Windows notifications</value></data>
+<data name="Settings_Allowed" xml:space="preserve"><value>Allowed</value></data>
+<data name="Settings_Blocked" xml:space="preserve"><value>Turned off, reminders will not ring</value></data>
+<data name="Settings_OpenWindows" xml:space="preserve"><value>Open Windows Settings</value></data>
+<data name="Settings_Sound" xml:space="preserve"><value>Sound of urgent reminders</value></data>
+<data name="Settings_SoundSub" xml:space="preserve"><value>Plays until you dismiss or snooze the notification</value></data>
+<data name="Settings_SoundName" xml:space="preserve"><value>Alarm {0}</value></data>
+<data name="Settings_Play" xml:space="preserve"><value>Play</value></data>
+<data name="Settings_Defaults" xml:space="preserve"><value>Defaults</value></data>
+<data name="Settings_AllDay" xml:space="preserve"><value>All-day tasks</value></data>
+<data name="Settings_AllDaySub" xml:space="preserve"><value>Time of the reminder</value></data>
+<data name="Settings_Snooze" xml:space="preserve"><value>Snooze for</value></data>
+<data name="Settings_SnoozeSub" xml:space="preserve"><value>Preselected in the notification</value></data>
+<data name="Settings_State" xml:space="preserve"><value>Status</value></data>
+<data name="Settings_LastSync" xml:space="preserve"><value>Last synced {0}</value></data>
+<data name="Settings_Never" xml:space="preserve"><value>Not synced yet</value></data>
+<data name="Settings_Pending" xml:space="preserve"><value>Waiting to be sent: {0}</value></data>
+<data name="Settings_SyncNow" xml:space="preserve"><value>Sync now</value></data>
+<data name="Settings_Server" xml:space="preserve"><value>Server</value></data>
+<data name="Settings_ServerSub" xml:space="preserve"><value>Data is also stored on this computer</value></data>
+<data name="Settings_Copy" xml:space="preserve"><value>Copy address</value></data>
+<data name="Settings_Diagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+<data name="Settings_DiagnosticsSub" xml:space="preserve"><value>Sync log without task content</value></data>
+<data name="Settings_SaveLog" xml:space="preserve"><value>Save log</value></data>
+<data name="Settings_Offline" xml:space="preserve"><value>Not possible now, the server is not responding.</value></data>
+</root>

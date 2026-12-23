@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Remio.App/Remio.App.csproj" />
+    <Project Path="src/Remio.Core/Remio.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Remio.Core.Tests/Remio.Core.Tests.csproj" />
+  </Folder>
+</Solution>
