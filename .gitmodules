@@ -1,0 +1,3 @@
+[submodule "remio-core"]
+	path = remio-core
+	url = https://github.com/lufigo/remio-core.git

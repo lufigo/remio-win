@@ -1,0 +1,9 @@
+# Keeps the pinned action SHAs and the remio-core submodule current; updates arrive as pull requests.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: gitsubmodule # moves remio-core to its newest commit
+    directory: /
+    schedule: { interval: weekly }
