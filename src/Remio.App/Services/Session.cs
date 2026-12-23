@@ -1,4 +1,5 @@
-﻿using Remio.Core.Net;
+﻿using System.Text.Json;
+using Remio.Core.Net;
 using Remio.Core.Store;
 using Remio.Core.Sync;
 using Remio.Core.Tasks;
@@ -91,14 +92,46 @@ public sealed class Session
         Write($"{s.Status} {s.Code} pending={Database.Pending}");
         if (s.Status != SyncStatus.Idle) return;
         Database.SetMeta("last_sync", DateTime.Now.ToString("o"));
-        _ = UploadFiles();
+        _ = AfterSync();
     }
 
-    private async Task UploadFiles()
+    private async Task AfterSync()
     {
         if (Api is not { } api) return;
         var library = new Library(Database.Records(), Day.Format(DateOnly.FromDateTime(DateTime.Now)));
+        await FetchPeople(library, api);
         if (await Files.UploadAsync(library, api) is { } refused) FileRefused?.Invoke(refused);
+    }
+
+    /// Raised on any thread when the names of list members arrived.
+    public event Action? PeopleChanged;
+
+    private sealed record Members(string Of, List<ListPerson> People);
+
+    private Members? Stored(string listId) =>
+        Database.GetMeta("members:" + listId) is { } json ? JsonSerializer.Deserialize<Members>(json) : null;
+
+    /// Members of a shared list, as last fetched, so their names show offline too.
+    public IReadOnlyList<ListPerson> People(string listId) => Stored(listId)?.People ?? [];
+
+    /// Names are not synced: they are fetched for shared lists whose membership changed (as on the web).
+    private async Task FetchPeople(Library library, ApiClient api)
+    {
+        var changed = false;
+        foreach (var list in library.Lists)
+        {
+            var ids = library.MembersOf(list.Id);
+            var of = string.Join(",", ids);
+            if (ids.Count < 2 || Stored(list.Id)?.Of == of) continue;
+            try
+            {
+                var people = await api.MembersAsync(list.Id);
+                Database.SetMeta("members:" + list.Id, JsonSerializer.Serialize(new Members(of, people)));
+                changed = true;
+            }
+            catch (ApiException) { /* again after the next sync */ }
+        }
+        if (changed) PeopleChanged?.Invoke();
     }
 
     public async Task<Me> LoadProfileAsync(CancellationToken ct = default)

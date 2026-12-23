@@ -47,3 +47,6 @@ public static class Ui
             : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 142, 142, 147));
     }
 }
+
+/// An item of the assignee box; no id means nobody.
+public sealed record Assignee(string? Id, string Name);

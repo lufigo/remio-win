@@ -123,6 +123,8 @@
   <data name="Detail_Early.Text" xml:space="preserve"><value>Early reminder</value></data>
   <data name="Detail_OrganizeHeader.Text" xml:space="preserve"><value>Organise</value></data>
   <data name="Detail_List.Text" xml:space="preserve"><value>List</value></data>
+  <data name="Detail_Assignee.Text" xml:space="preserve"><value>Assignee</value></data>
+  <data name="Assignee_None" xml:space="preserve"><value>No one</value></data>
   <data name="Detail_Priority.Text" xml:space="preserve"><value>Priority</value></data>
   <data name="Detail_SubtasksHeader.Text" xml:space="preserve"><value>Subtasks</value></data>
   <data name="Detail_Subtask.PlaceholderText" xml:space="preserve"><value>Add subtask</value></data>

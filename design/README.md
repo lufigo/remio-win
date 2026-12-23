@@ -35,6 +35,7 @@ Statické HTML 1440×900, otevři v prohlížeči po naklonování. Zdroj návrh
 - [Windows, přihlášení, prémiová varianta](WinPrihlaseniPremium.html)
 - [Windows, adresa serveru, prémiová varianta](WinPrihlaseniPremiumServer.html)
 - [Windows, přihlášení, prémiová varianta, tmavý režim](WinPrihlaseniPremiumTmave.html)
+- [Windows, přiřazení úkolu](WinPrirazeni.html)
 - [Windows, Rezervace](WinRezervace.html)
 - [Windows, Kalendář: rok](WinRok.html)
 - [Windows, rychlé zadání](WinRychle.html)

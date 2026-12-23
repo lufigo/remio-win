@@ -123,6 +123,8 @@
   <data name="Detail_Early.Text" xml:space="preserve"><value>Předem</value></data>
   <data name="Detail_OrganizeHeader.Text" xml:space="preserve"><value>Uspořádání</value></data>
   <data name="Detail_List.Text" xml:space="preserve"><value>Seznam</value></data>
+  <data name="Detail_Assignee.Text" xml:space="preserve"><value>Řešitel</value></data>
+  <data name="Assignee_None" xml:space="preserve"><value>Nikdo</value></data>
   <data name="Detail_Priority.Text" xml:space="preserve"><value>Priorita</value></data>
   <data name="Detail_SubtasksHeader.Text" xml:space="preserve"><value>Podúkoly</value></data>
   <data name="Detail_Subtask.PlaceholderText" xml:space="preserve"><value>Přidat podúkol</value></data>

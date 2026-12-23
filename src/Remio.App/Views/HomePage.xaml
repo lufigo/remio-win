@@ -28,7 +28,7 @@
                         <TextBlock Text="{x:Bind Priority}" FontWeight="Bold" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
                         <TextBlock Text="{x:Bind Title}" TextWrapping="Wrap" />
                     </StackPanel>
-                    <TextBlock Text="{x:Bind Meta}" Visibility="{x:Bind MetaVisibility}" Foreground="{x:Bind MetaBrush}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind Meta}" Visibility="{x:Bind MetaVisibility}" Foreground="{x:Bind MetaBrush}" IsColorFontEnabled="False" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap" />
                 </StackPanel>
             </Grid>
         </DataTemplate>
@@ -363,6 +363,15 @@
                                     <TextBlock x:Uid="Detail_List" Grid.Column="1" VerticalAlignment="Center" />
                                     <ComboBox x:Name="ListBox" Grid.Column="2" MinWidth="110" MaxWidth="160" DisplayMemberPath="Name" SelectionChanged="Move_Changed" />
                                 </Grid>
+                                <StackPanel x:Name="AssigneeRow">
+                                    <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                                    <Grid Style="{StaticResource CardRow}">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <FontIcon Glyph="&#xE77B;" FontSize="14" />
+                                        <TextBlock x:Uid="Detail_Assignee" Grid.Column="1" VerticalAlignment="Center" />
+                                        <ComboBox x:Name="AssigneeBox" Grid.Column="2" MinWidth="110" MaxWidth="160" DisplayMemberPath="Name" SelectionChanged="Assignee_Changed" AutomationProperties.AutomationId="DetailAssignee" />
+                                    </Grid>
+                                </StackPanel>
                                 <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
                                 <Grid Style="{StaticResource CardRow}">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>

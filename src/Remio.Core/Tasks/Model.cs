@@ -110,6 +110,10 @@ public sealed class Library
     public bool IsMemberOnly(string listId, string? userId) =>
         _members.Any(m => m.ListId == listId && m.Text("user_id") == userId && m.Text("role") == "member");
 
+    public List<string> MembersOf(string listId) =>
+        _members.Where(m => m.ListId == listId).Select(m => m.Text("user_id") ?? "").Where(u => u.Length > 0)
+            .Distinct().OrderBy(u => u, StringComparer.Ordinal).ToList();
+
     public TaskList? List(string id) => Lists.FirstOrDefault(l => l.Id == id);
     public TaskItem? Task(string id) => Tasks.Concat(Subtasks.SelectMany(g => g)).FirstOrDefault(t => t.Id == id);
 

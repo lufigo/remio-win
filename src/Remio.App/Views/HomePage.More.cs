@@ -324,6 +324,8 @@ public sealed partial class HomePage
                 .Where(f => f.Key != "created_by") // the server sets it
                 .ToDictionary(f => f.Key, f => (object?)f.Value.V);
             fields["parent_id"] = parent;
+            // the server refuses an assignee who is not a member of the list
+            if (from.AssigneeId is { } who && !_lib.MembersOf(listId).Contains(who)) fields["assignee_id"] = null;
             if (parent is null) fields["position"] = _lib.NextTaskPosition(listId);
             return new(Entities.Task, ids[from.Id], listId, fields);
         }

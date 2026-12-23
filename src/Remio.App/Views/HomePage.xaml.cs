@@ -68,6 +68,7 @@ public sealed partial class HomePage : Page
         _day.Start();
         SizeChanged += (_, _) => PassThroughSearch();
         Session.FileRefused += OnFileRefused;
+        Session.PeopleChanged += OnDataChanged;
         App.Asked += OnAsked;
         Refresh();
         OnAsked();
@@ -79,6 +80,7 @@ public sealed partial class HomePage : Page
         if (Session.Sync is { } s) s.StateChanged -= OnSyncState;
         _day.Stop();
         Session.FileRefused -= OnFileRefused;
+        Session.PeopleChanged -= OnDataChanged;
         App.Asked -= OnAsked;
         if (!_solo) InputNonClientPointerSource.GetForWindowId(App.Window.AppWindow.Id).ClearRegionRects(NonClientRegionKind.Passthrough);
     }
@@ -295,11 +297,17 @@ public sealed partial class HomePage : Page
         var subs = _lib.Subtasks[t.Id].ToList();
         if (subs.Count > 0) meta.Add($"☑ {subs.Count(s => s.IsDone)}/{subs.Count}");
         if (_lib.Files[t.Id].Count() is > 0 and var files) meta.Add($"\U0001F4CE {files}");
+        if (AssigneeName(t) is { Length: > 0 } who) meta.Add("\U0001F464 " + who);
         meta.AddRange(_lib.TagsOf[t.Id].Select(g => "#" + g.Name));
         if (showList && _lib.List(t.ListId) is { } l) meta.Add(l.Name);
         return new TaskRow(t.Id, t.Title, new string('!', Math.Clamp(t.Priority, 0, 3)), t.IsDone, string.Join("   ", meta),
             t.IsOverdue(_lib.Today), _lib.List(t.ListId)?.Color ?? "#8a8a8a");
     }
+
+    private bool IsShared(string listId) => _lib.MembersOf(listId).Count > 1;
+
+    private string AssigneeName(TaskItem t) =>
+        t.AssigneeId is { } id && IsShared(t.ListId) ? Session.People(t.ListId).FirstOrDefault(p => p.UserId == id)?.DisplayName ?? "" : "";
 
     /// Changes the shown rows in place, so scrolling, focus and selection survive a sync.
     private void Sync(List<Row> next)
@@ -341,6 +349,12 @@ public sealed partial class HomePage : Page
         ListBox.ItemsSource = _lib.Lists.ToList();
         ListBox.SelectedItem = _lib.List(t.ListId);
         ListBox.IsEnabled = t.ParentId is null;
+        var people = IsShared(t.ListId) ? Session.People(t.ListId) : [];
+        AssigneeRow.Visibility = people.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        var choices = people.Select(p => new Assignee(p.UserId, p.DisplayName ?? "?")).Prepend(new Assignee(null, Loc.Get("Assignee_None"))).ToList();
+        // the same choices stay, so an open drop-down is not closed by a sync
+        if (AssigneeBox.ItemsSource is not List<Assignee> shown || !shown.SequenceEqual(choices)) AssigneeBox.ItemsSource = choices;
+        AssigneeBox.SelectedItem = ((List<Assignee>)AssigneeBox.ItemsSource).FirstOrDefault(c => c.Id == t.AssigneeId);
         DrawFiles(t);
         SubtasksPanel.Visibility = t.ParentId is null ? Visibility.Visible : Visibility.Collapsed;
         Subtasks.Children.Clear();
@@ -509,6 +523,9 @@ public sealed partial class HomePage : Page
         var m = EarlyChoices[EarlyBox.SelectedIndex];
         return Edits.Set(t, ("early_offset_min", m == 0 ? null : m));
     });
+
+    private void Assignee_Changed(object sender, SelectionChangedEventArgs e) => Edit(t =>
+        AssigneeBox.SelectedItem is not Assignee a || a.Id == t.AssigneeId ? null : Edits.Set(t, ("assignee_id", a.Id)));
 
     private void Priority_Changed(object sender, SelectionChangedEventArgs e) =>
         Edit(t => PriorityBox.SelectedIndex < 0 || PriorityBox.SelectedIndex == t.Priority ? null : Edits.Set(t, ("priority", PriorityBox.SelectedIndex)));
