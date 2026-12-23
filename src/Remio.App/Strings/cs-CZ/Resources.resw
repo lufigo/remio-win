@@ -383,4 +383,235 @@
   <data name="Notes_Unmake" xml:space="preserve"><value>Zrušit šablonu</value></data>
   <data name="Notes_What" xml:space="preserve"><value>Co exportovat</value></data>
   <data name="Notes_Window" xml:space="preserve"><value>Otevřít v novém okně</value></data>
+  <data name="Cal_AllDay" xml:space="preserve"><value>celý den</value></data>
+  <data name="Cal_Busy" xml:space="preserve"><value>obsazeno</value></data>
+  <data name="Cal_BusyEvent" xml:space="preserve"><value>Obsazeno</value></data>
+  <data name="Cal_Join" xml:space="preserve"><value>Připojit</value></data>
+  <data name="Cal_Mine" xml:space="preserve"><value>Moje kalendáře</value></data>
+  <data name="Cal_More" xml:space="preserve"><value>+ další {0}</value></data>
+  <data name="Cal_New" xml:space="preserve"><value>Nová událost</value></data>
+  <data name="Cal_Next" xml:space="preserve"><value>Další</value></data>
+  <data name="Cal_NextMonth" xml:space="preserve"><value>Další měsíc</value></data>
+  <data name="Cal_NothingFound" xml:space="preserve"><value>Nic nenalezeno.</value></data>
+  <data name="Cal_NothingPlanned" xml:space="preserve"><value>Nic naplánovaného.</value></data>
+  <data name="Cal_Previous" xml:space="preserve"><value>Předchozí</value></data>
+  <data name="Cal_PreviousMonth" xml:space="preserve"><value>Předchozí měsíc</value></data>
+  <data name="Cal_Search" xml:space="preserve"><value>Hledat v kalendáři (Ctrl+K)</value></data>
+  <data name="Cal_Shared" xml:space="preserve"><value>Sdílené se mnou</value></data>
+  <data name="Cal_TaskIn" xml:space="preserve"><value>Úkol · {0}</value></data>
+  <data name="Cal_Today" xml:space="preserve"><value>Dnes</value></data>
+  <data name="Cal_Tomorrow" xml:space="preserve"><value>Zítra</value></data>
+  <data name="Cal_Untitled" xml:space="preserve"><value>(bez názvu)</value></data>
+  <data name="Cal_View_Agenda" xml:space="preserve"><value>Agenda</value></data>
+  <data name="Cal_View_Day" xml:space="preserve"><value>Den</value></data>
+  <data name="Cal_View_Month" xml:space="preserve"><value>Měsíc</value></data>
+  <data name="Cal_View_Week" xml:space="preserve"><value>Týden</value></data>
+  <data name="Cal_View_Year" xml:space="preserve"><value>Rok</value></data>
+  <data name="Cal_Add" xml:space="preserve"><value>Přidat</value></data>
+  <data name="Cal_Alarm_After" xml:space="preserve"><value>{0} minut po začátku</value></data>
+  <data name="Cal_Alarm_AtStart" xml:space="preserve"><value>Na začátku</value></data>
+  <data name="Cal_Alarm_Day" xml:space="preserve"><value>1 den předem</value></data>
+  <data name="Cal_Alarm_DayBefore" xml:space="preserve"><value>Den předem v {0}</value></data>
+  <data name="Cal_Alarm_Days" xml:space="preserve"><value>{0} dny předem</value></data>
+  <data name="Cal_Alarm_DaysBefore" xml:space="preserve"><value>{0} dny předem v {1}</value></data>
+  <data name="Cal_Alarm_Hour" xml:space="preserve"><value>1 hodinu předem</value></data>
+  <data name="Cal_Alarm_Hours" xml:space="preserve"><value>{0} h předem</value></data>
+  <data name="Cal_Alarm_Minutes" xml:space="preserve"><value>{0} minut předem</value></data>
+  <data name="Cal_Alarm_SameDay" xml:space="preserve"><value>V ten den v {0}</value></data>
+  <data name="Cal_Alarm_Week" xml:space="preserve"><value>1 týden předem</value></data>
+  <data name="Cal_AllFree" xml:space="preserve"><value>Kdy mají všichni volno</value></data>
+  <data name="Cal_Attendees" xml:space="preserve"><value>Účastníci ({0})</value></data>
+  <data name="Cal_BadTimes" xml:space="preserve"><value>Zkontrolujte čas</value></data>
+  <data name="Cal_Calendar" xml:space="preserve"><value>Kalendář</value></data>
+  <data name="Cal_Close" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="Cal_Delete" xml:space="preserve"><value>Smazat</value></data>
+  <data name="Cal_DeleteTitle" xml:space="preserve"><value>Smazat událost</value></data>
+  <data name="Cal_Deleted" xml:space="preserve"><value>Událost je v koši.</value></data>
+  <data name="Cal_Duration" xml:space="preserve"><value>Délka</value></data>
+  <data name="Cal_Edit" xml:space="preserve"><value>Upravit</value></data>
+  <data name="Cal_EditTitle" xml:space="preserve"><value>Upravit událost</value></data>
+  <data name="Cal_End" xml:space="preserve"><value>Konec</value></data>
+  <data name="Cal_EndBeforeStart" xml:space="preserve"><value>Konec je dřív než začátek.</value></data>
+  <data name="Cal_EndTime" xml:space="preserve"><value>Čas konce</value></data>
+  <data name="Cal_FindTime" xml:space="preserve"><value>Najít čas</value></data>
+  <data name="Cal_Hours" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Cal_Maps" xml:space="preserve"><value>Mapy</value></data>
+  <data name="Cal_Minutes" xml:space="preserve"><value>{0} minut</value></data>
+  <data name="Cal_Name" xml:space="preserve"><value>Název</value></data>
+  <data name="Cal_NeedsServer" xml:space="preserve"><value>K tomu je potřeba připojení k serveru.</value></data>
+  <data name="Cal_NoReminder" xml:space="preserve"><value>Bez připomínky</value></data>
+  <data name="Cal_NoTime" xml:space="preserve"><value>V příštích osmi dnech žádný volný čas není.</value></data>
+  <data name="Cal_NotShared" xml:space="preserve"><value>volný čas nesdílí, návrhy s ním nepočítají</value></data>
+  <data name="Cal_Notes" xml:space="preserve"><value>Poznámky</value></data>
+  <data name="Cal_OpenLink" xml:space="preserve"><value>Otevřít</value></data>
+  <data name="Cal_People" xml:space="preserve"><value>Účastníci</value></data>
+  <data name="Cal_PeopleHint" xml:space="preserve"><value>Jméno nebo e-mail</value></data>
+  <data name="Cal_Place" xml:space="preserve"><value>Místo nebo videohovor</value></data>
+  <data name="Cal_PlaceHint" xml:space="preserve"><value>Přidat</value></data>
+  <data name="Cal_Reminder" xml:space="preserve"><value>Připomínka</value></data>
+  <data name="Cal_Remove" xml:space="preserve"><value>Odebrat: {0}</value></data>
+  <data name="Cal_Repeat" xml:space="preserve"><value>Opakování</value></data>
+  <data name="Cal_Repeat_Biweekly" xml:space="preserve"><value>Každé dva týdny</value></data>
+  <data name="Cal_Repeat_Custom" xml:space="preserve"><value>Vlastní</value></data>
+  <data name="Cal_Repeat_Daily" xml:space="preserve"><value>Každý den</value></data>
+  <data name="Cal_Repeat_Monthly" xml:space="preserve"><value>Každý měsíc</value></data>
+  <data name="Cal_Repeat_None" xml:space="preserve"><value>Neopakuje se</value></data>
+  <data name="Cal_Repeat_Weekdays" xml:space="preserve"><value>Každý pracovní den</value></data>
+  <data name="Cal_Repeat_Weekly" xml:space="preserve"><value>Každý týden</value></data>
+  <data name="Cal_Repeat_Yearly" xml:space="preserve"><value>Každý rok</value></data>
+  <data name="Cal_Repeats" xml:space="preserve"><value>Tato událost se opakuje.</value></data>
+  <data name="Cal_Response_accepted" xml:space="preserve"><value>Přijde</value></data>
+  <data name="Cal_Response_declined" xml:space="preserve"><value>Nepřijde</value></data>
+  <data name="Cal_Response_needs_action" xml:space="preserve"><value>Neodpověděl</value></data>
+  <data name="Cal_Response_tentative" xml:space="preserve"><value>Možná</value></data>
+  <data name="Cal_Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Cal_SaveTitle" xml:space="preserve"><value>Uložit změnu</value></data>
+  <data name="Cal_Scope_All" xml:space="preserve"><value>Všechny události</value></data>
+  <data name="Cal_Scope_Following" xml:space="preserve"><value>Tuto a další</value></data>
+  <data name="Cal_Scope_This" xml:space="preserve"><value>Jen tuto událost</value></data>
+  <data name="Cal_Start" xml:space="preserve"><value>Začátek</value></data>
+  <data name="Cal_StartTime" xml:space="preserve"><value>Čas začátku</value></data>
+  <data name="Cal_Use" xml:space="preserve"><value>Použít</value></data>
+  <data name="Cal_WorkOnly" xml:space="preserve"><value>Jen pracovní doba</value></data>
+  <data name="Cal_You" xml:space="preserve"><value>Vy</value></data>
+  <data name="Cal_Zone" xml:space="preserve"><value>Časové pásmo</value></data>
+  <data name="Apps_Created" xml:space="preserve"><value>Vytvořeno {0}</value></data>
+  <data name="Apps_Disabled" xml:space="preserve"><value>Přístup přes CalDAV je na tomto serveru vypnutý.</value></data>
+  <data name="Apps_Lead" xml:space="preserve"><value>Hesla pro aplikace, které se připojují přes CalDAV.</value></data>
+  <data name="Apps_Name" xml:space="preserve"><value>Název aplikace nebo zařízení</value></data>
+  <data name="Apps_New" xml:space="preserve"><value>Nové heslo</value></data>
+  <data name="Apps_Once" xml:space="preserve"><value>Heslo se zobrazí jen teď. Zadejte ho do aplikace.</value></data>
+  <data name="Apps_Passwords" xml:space="preserve"><value>Hesla pro aplikace</value></data>
+  <data name="Apps_Revoke" xml:space="preserve"><value>Zrušit heslo</value></data>
+  <data name="Apps_RevokeText" xml:space="preserve"><value>Aplikace „{0}“ se přestane synchronizovat.</value></data>
+  <data name="Apps_Server" xml:space="preserve"><value>Adresa serveru</value></data>
+  <data name="Apps_ServerHint" xml:space="preserve"><value>Zadejte do aplikace kalendáře</value></data>
+  <data name="Apps_Used" xml:space="preserve"><value>Naposledy použité {0}</value></data>
+  <data name="Apps_User" xml:space="preserve"><value>Uživatelské jméno</value></data>
+  <data name="Cal_AddCalendar" xml:space="preserve"><value>Přidat kalendář…</value></data>
+  <data name="Cal_AddPerson" xml:space="preserve"><value>Přidat člověka</value></data>
+  <data name="Cal_Address" xml:space="preserve"><value>Adresa kalendáře</value></data>
+  <data name="Cal_AllDayEvents" xml:space="preserve"><value>Celodenní události</value></data>
+  <data name="Cal_CalDavAccount" xml:space="preserve"><value>Účet CalDAV</value></data>
+  <data name="Cal_CalendarDeleted" xml:space="preserve"><value>Kalendář je v koši.</value></data>
+  <data name="Cal_ChooseFile" xml:space="preserve"><value>Vybrat soubor…</value></data>
+  <data name="Cal_Color" xml:space="preserve"><value>Barva</value></data>
+  <data name="Cal_Copy" xml:space="preserve"><value>Kopírovat</value></data>
+  <data name="Cal_Create" xml:space="preserve"><value>Vytvořit</value></data>
+  <data name="Cal_DeleteCalendar" xml:space="preserve"><value>Smazat kalendář…</value></data>
+  <data name="Cal_DeleteCalendarText" xml:space="preserve"><value>Kalendář „{0}“ se přesune do koše i se svými událostmi, pro všechny, s nimiž ho sdílíte.</value></data>
+  <data name="Cal_Disconnect" xml:space="preserve"><value>Odpojit…</value></data>
+  <data name="Cal_DisconnectConfirm" xml:space="preserve"><value>Opravdu odpojit</value></data>
+  <data name="Cal_DisconnectText" xml:space="preserve"><value>Jeho kalendáře půjdou v remiu do koše, na serveru zůstanou.</value></data>
+  <data name="Cal_DisconnectTitle" xml:space="preserve"><value>Odpojit účet</value></data>
+  <data name="Cal_Done" xml:space="preserve"><value>Hotovo</value></data>
+  <data name="Cal_Every_1440" xml:space="preserve"><value>Jednou denně</value></data>
+  <data name="Cal_Every_15" xml:space="preserve"><value>Každých 15 minut</value></data>
+  <data name="Cal_Every_360" xml:space="preserve"><value>Každých 6 hodin</value></data>
+  <data name="Cal_Every_60" xml:space="preserve"><value>Každou hodinu</value></data>
+  <data name="Cal_File" xml:space="preserve"><value>Soubor</value></data>
+  <data name="Cal_FromFileHint" xml:space="preserve"><value>Události ze souboru .ics se vloží do vybraného kalendáře. Před importem uvidíte náhled.</value></data>
+  <data name="Cal_IcsFor" xml:space="preserve"><value>Pro odběr v jiné aplikaci</value></data>
+  <data name="Cal_IcsLink" xml:space="preserve"><value>Odkaz ICS</value></data>
+  <data name="Cal_IcsMake" xml:space="preserve"><value>Vytvořit odkaz</value></data>
+  <data name="Cal_IcsRevoke" xml:space="preserve"><value>Zrušit odkaz</value></data>
+  <data name="Cal_IcsWarning" xml:space="preserve"><value>Kdo ho má, kalendář vidí.</value></data>
+  <data name="Cal_Import" xml:space="preserve"><value>Importovat události…</value></data>
+  <data name="Cal_ImportButton" xml:space="preserve"><value>Importovat</value></data>
+  <data name="Cal_ImportCounts" xml:space="preserve"><value>Nové: {0} · Změněné: {1} · Beze změny: {2}</value></data>
+  <data name="Cal_ImportHint" xml:space="preserve"><value>Události se stejným UID se aktualizují. Import půjde vrátit.</value></data>
+  <data name="Cal_ImportWarnings" xml:space="preserve"><value>Upozornění k souboru: {0}. Vadné události se přeskočí.</value></data>
+  <data name="Cal_Import_changed" xml:space="preserve"><value>změna</value></data>
+  <data name="Cal_Import_new" xml:space="preserve"><value>nová</value></data>
+  <data name="Cal_Import_same" xml:space="preserve"><value>beze změny</value></data>
+  <data name="Cal_Imported" xml:space="preserve"><value>Události jsou naimportované.</value></data>
+  <data name="Cal_Into" xml:space="preserve"><value>Do kalendáře</value></data>
+  <data name="Cal_LastError" xml:space="preserve"><value>Poslední chyba</value></data>
+  <data name="Cal_LastSync" xml:space="preserve"><value>Naposledy synchronizováno</value></data>
+  <data name="Cal_Leave" xml:space="preserve"><value>Opustit kalendář…</value></data>
+  <data name="Cal_LeaveButton" xml:space="preserve"><value>Opustit</value></data>
+  <data name="Cal_LeaveText" xml:space="preserve"><value>Kalendář „{0}“ u sebe přestanete vidět.</value></data>
+  <data name="Cal_NameOptional" xml:space="preserve"><value>Název (nepovinný)</value></data>
+  <data name="Cal_Never" xml:space="preserve"><value>zatím nikdy</value></data>
+  <data name="Cal_NewEventReminder" xml:space="preserve"><value>Připomínka u nových událostí</value></data>
+  <data name="Cal_NotifyChanges" xml:space="preserve"><value>Upozornit na změny od ostatních</value></data>
+  <data name="Cal_Password" xml:space="preserve"><value>Heslo</value></data>
+  <data name="Cal_Pending" xml:space="preserve"><value>Čeká na odeslání</value></data>
+  <data name="Cal_Refresh" xml:space="preserve"><value>Obnovovat</value></data>
+  <data name="Cal_Refused" xml:space="preserve"><value>Server změnu odmítl ({0}).</value></data>
+  <data name="Cal_Region" xml:space="preserve"><value>Země</value></data>
+  <data name="Cal_RepeatsShort" xml:space="preserve"><value>opakuje se</value></data>
+  <data name="Cal_Role_busy" xml:space="preserve"><value>Vidí jen obsazeno</value></data>
+  <data name="Cal_Role_owner" xml:space="preserve"><value>Vlastník</value></data>
+  <data name="Cal_Role_read" xml:space="preserve"><value>Čte</value></data>
+  <data name="Cal_Role_remove" xml:space="preserve"><value>Odebrat</value></data>
+  <data name="Cal_Role_write" xml:space="preserve"><value>Upravuje</value></data>
+  <data name="Cal_RolesHint" xml:space="preserve"><value>Upravuje mění události. Čte vidí podrobnosti. Obsazeno vidí jen časy bez názvů.</value></data>
+  <data name="Cal_ServerAddress" xml:space="preserve"><value>Adresa serveru</value></data>
+  <data name="Cal_Settings" xml:space="preserve"><value>Nastavení kalendáře…</value></data>
+  <data name="Cal_SyncNow" xml:space="preserve"><value>Synchronizovat teď</value></data>
+  <data name="Cal_TabAddress" xml:space="preserve"><value>Z adresy</value></data>
+  <data name="Cal_TabCalDav" xml:space="preserve"><value>Účet CalDAV</value></data>
+  <data name="Cal_TabFile" xml:space="preserve"><value>Ze souboru</value></data>
+  <data name="Cal_TabGeneral" xml:space="preserve"><value>Obecné</value></data>
+  <data name="Cal_TabHolidays" xml:space="preserve"><value>Svátky</value></data>
+  <data name="Cal_TabNew" xml:space="preserve"><value>Nový kalendář</value></data>
+  <data name="Cal_TabSharing" xml:space="preserve"><value>Sdílení</value></data>
+  <data name="Cal_TabSource" xml:space="preserve"><value>Zdroj</value></data>
+  <data name="Cal_TooBig" xml:space="preserve"><value>Soubor je větší než 5 MB.</value></data>
+  <data name="Cal_UndoImport" xml:space="preserve"><value>Vrátit import</value></data>
+  <data name="Cal_User" xml:space="preserve"><value>Uživatelské jméno</value></data>
+  <data name="Settings_CalendarApps" xml:space="preserve"><value>Aplikace kalendáře</value></data>
+  <data name="Book_Address" xml:space="preserve"><value>Adresa nebo odkaz</value></data>
+  <data name="Book_Approval" xml:space="preserve"><value>Rezervace potvrzuji ručně</value></data>
+  <data name="Book_Approve" xml:space="preserve"><value>Schválit</value></data>
+  <data name="Book_Buffer" xml:space="preserve"><value>Pauza mezi schůzkami</value></data>
+  <data name="Book_CopyLink" xml:space="preserve"><value>Kopírovat odkaz</value></data>
+  <data name="Book_Days" xml:space="preserve"><value>{0} dní</value></data>
+  <data name="Book_Decline" xml:space="preserve"><value>Odmítnout</value></data>
+  <data name="Book_Description" xml:space="preserve"><value>Popis</value></data>
+  <data name="Book_Duration" xml:space="preserve"><value>Délka</value></data>
+  <data name="Book_Edit" xml:space="preserve"><value>Upravit</value></data>
+  <data name="Book_Hosts" xml:space="preserve"><value>Hostitelé</value></data>
+  <data name="Book_Hosts_collective" xml:space="preserve"><value>Společně</value></data>
+  <data name="Book_Hosts_round_robin" xml:space="preserve"><value>Střídavě</value></data>
+  <data name="Book_Hosts_solo" xml:space="preserve"><value>Jen já</value></data>
+  <data name="Book_Hours" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Book_Lead" xml:space="preserve"><value>Pošlete odkaz na typ schůzky a host si vybere volný čas.</value></data>
+  <data name="Book_NewType" xml:space="preserve"><value>Nový typ schůzky</value></data>
+  <data name="Book_NoBuffer" xml:space="preserve"><value>Žádná</value></data>
+  <data name="Book_NoTypes" xml:space="preserve"><value>Zatím žádný typ schůzky.</value></data>
+  <data name="Book_Notice" xml:space="preserve"><value>Nejpozději předem</value></data>
+  <data name="Book_Off" xml:space="preserve"><value>Vypnuto</value></data>
+  <data name="Book_On" xml:space="preserve"><value>Zapnuto</value></data>
+  <data name="Book_OwnHours" xml:space="preserve"><value>Vlastní hodiny</value></data>
+  <data name="Book_Pending" xml:space="preserve"><value>Čeká na potvrzení ({0})</value></data>
+  <data name="Book_Place" xml:space="preserve"><value>Místo</value></data>
+  <data name="Book_Place_none" xml:space="preserve"><value>Bez místa</value></data>
+  <data name="Book_Place_phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Book_Place_place" xml:space="preserve"><value>Na místě</value></data>
+  <data name="Book_Place_video" xml:space="preserve"><value>Videohovor</value></data>
+  <data name="Book_Propose" xml:space="preserve"><value>Navrhnout jiný čas</value></data>
+  <data name="Book_Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Book_Types" xml:space="preserve"><value>Typy schůzek</value></data>
+  <data name="Book_Unavailable" xml:space="preserve"><value>Rezervace na tomto serveru nejsou dostupné. Potřebují odesílání e-mailů.</value></data>
+  <data name="Book_Upcoming" xml:space="preserve"><value>Nadcházející</value></data>
+  <data name="Book_When" xml:space="preserve"><value>Kdy se dá rezervovat</value></data>
+  <data name="Book_WorkHours" xml:space="preserve"><value>Pracovní doba</value></data>
+  <data name="Free_Busy" xml:space="preserve"><value>Obsazeno mě dělají</value></data>
+  <data name="Free_Count" xml:space="preserve"><value>Počítat můj volný čas</value></data>
+  <data name="Free_CountHint" xml:space="preserve"><value>Rezervační stránky nabídnou jen volné časy.</value></data>
+  <data name="Free_From" xml:space="preserve"><value>Od</value></data>
+  <data name="Free_Hours" xml:space="preserve"><value>Pracovní doba (7:00–21:00), {0}</value></data>
+  <data name="Free_Lead" xml:space="preserve"><value>Změny se ukládají hned.</value></data>
+  <data name="Free_Off" xml:space="preserve"><value>volno</value></data>
+  <data name="Free_People" xml:space="preserve"><value>Lidé na serveru</value></data>
+  <data name="Free_SetOff" xml:space="preserve"><value>Volný den</value></data>
+  <data name="Free_To" xml:space="preserve"><value>Do</value></data>
+  <data name="Free_Visibility_instance" xml:space="preserve"><value>Jen obsazeno nebo volno</value></data>
+  <data name="Free_Visibility_nobody" xml:space="preserve"><value>Nikdo</value></data>
+  <data name="Free_Who" xml:space="preserve"><value>Kdo vidí, že mám obsazeno</value></data>
+  <data name="Plan_Bookings" xml:space="preserve"><value>Rezervace</value></data>
+  <data name="Plan_FreeTime" xml:space="preserve"><value>Volný čas</value></data>
+  <data name="Plan_Title" xml:space="preserve"><value>Plánování</value></data>
 </root>

@@ -1,6 +1,8 @@
 //! C interface over `yrs_bridge` (D-124). One entry point per object: the operation is JSON, binary input and
 //! output (Yjs updates, state vectors) travel as raw bytes. A reply starts with a status byte: 0 ok, 1 error text.
 
+mod calendar;
+
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::{Arc, Mutex};
 

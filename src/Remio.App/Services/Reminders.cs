@@ -1,6 +1,7 @@
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
+using Remio.Core.Calendar;
 using Remio.Core.Tasks;
 using Windows.Data.Xml.Dom;
 using Windows.UI.Notifications;
@@ -16,7 +17,7 @@ public static class Reminders
 
     public static bool Allowed => ToastNotificationManager.CreateToastNotifier().Setting == NotificationSetting.Enabled;
 
-    public static void Plan(Library lib, string? userId)
+    public static void Plan(Library lib, string? userId, CalendarData calendar)
     {
         lock (Gate)
         {
@@ -24,6 +25,7 @@ public static class Reminders
             var now = DateTime.Now;
             var planned = ReminderPlan.Upcoming(lib, userId, now, Prefs.AllDay).ToDictionary(r => (r.Task.Id, Tag(r)));
             var open = lib.Tasks.Concat(lib.Subtasks.SelectMany(g => g)).Where(t => !t.IsDone).Select(t => t.Id).ToHashSet();
+            var events = EventReminders.Upcoming(calendar, now).ToDictionary(r => ("e:" + Hash(r.Occurrence.Key), Tag(r)));
             var kept = new HashSet<(string, string)>();
             foreach (var old in notifier.GetScheduledToastNotifications())
             {
@@ -31,10 +33,13 @@ public static class Reminders
                 // one whose time has passed is a snoozed one, it stays while the task is open
                 var snoozed = open.Contains(old.Group) && old.Tag.Length > 12
                     && DateTime.TryParseExact(old.Tag[..12], "yyyyMMddHHmm", null, default, out var at) && at <= now;
-                if (planned.ContainsKey(key)) kept.Add(key);
+                if (planned.ContainsKey(key) || events.ContainsKey(key)) kept.Add(key);
                 else if (!snoozed) notifier.RemoveFromSchedule(old);
             }
             foreach (var (key, r) in planned)
+                if (!kept.Contains(key))
+                    notifier.AddToSchedule(new ScheduledToastNotification(Toast(r), new DateTimeOffset(r.At)) { Group = key.Item1, Tag = key.Item2 });
+            foreach (var (key, r) in events)
                 if (!kept.Contains(key))
                     notifier.AddToSchedule(new ScheduledToastNotification(Toast(r), new DateTimeOffset(r.At)) { Group = key.Item1, Tag = key.Item2 });
         }
@@ -82,6 +87,29 @@ public static class Reminders
             $"<action content=\"{Esc(Loc.Get("Toast_Done"))}\" activationType=\"protocol\" arguments=\"cz.remio.app:/done?id={t.Id}&amp;d={t.RemindDate}\"/>" +
             $"<action content=\"{Esc(Loc.Get("Toast_Snooze"))}\" activationType=\"system\" arguments=\"snooze\" hint-inputId=\"snooze\"/>" +
             "</actions>" + (urgent ? $"<audio src=\"{SoundSource}\" loop=\"true\"/>" : "") + "</toast>");
+    }
+
+    private static string Hash(string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)))[..16];
+
+    private static string Tag(EventReminder r)
+    {
+        var e = r.Occurrence.Event;
+        return r.At.ToString("yyyyMMddHHmm") + Hash(string.Join('\n', e.Title, e.Location, r.Occurrence.Start, r.Urgent, Prefs.Sound));
+    }
+
+    /// A click opens the calendar on the day of the event.
+    private static XmlDocument Toast(EventReminder r)
+    {
+        var o = r.Occurrence;
+        var start = o.AllDay ? Wall.Parse(o.Start) : o.StartAt.LocalDateTime;
+        var when = o.AllDay ? start.ToString("d") : start.ToString("d") + " " + Format.Time(start.ToString("HH:mm"));
+        var title = string.IsNullOrEmpty(o.Event.Title) ? Loc.Get("Cal_Untitled") : o.Event.Title;
+        return Load(
+            $"<toast activationType=\"protocol\" launch=\"cz.remio.app:/event?day={start:yyyy-MM-dd}\"{(r.Urgent ? " scenario=\"alarm\"" : "")}>" +
+            $"<visual><binding template=\"ToastGeneric\"><text>{Esc(title)}</text><text>{Esc(when)}</text>" +
+            (string.IsNullOrEmpty(o.Event.Location) ? "" : $"<text>{Esc(o.Event.Location)}</text>") + "</binding></visual>" +
+            (r.Urgent ? $"<actions><action content=\"\" activationType=\"system\" arguments=\"dismiss\"/></actions><audio src=\"{SoundSource}\" loop=\"true\"/>" : "") +
+            "</toast>");
     }
 
     private static string Esc(string s) => SecurityElement.Escape(new string(s.Where(c => c >= ' ' || c == '\n').ToArray()));

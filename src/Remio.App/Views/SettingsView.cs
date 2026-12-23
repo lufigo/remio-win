@@ -17,7 +17,7 @@ namespace Remio_App.Views;
 public sealed partial class SettingsView : UserControl
 {
     private static readonly (string Key, string Glyph)[] Sections =
-        [("Settings_General", "\uE713"), ("Settings_Account", "\uE77B"), ("Settings_Reminders", "\uEA8F"), ("Settings_Sync", "\uE8EE")];
+        [("Settings_General", "\uE713"), ("Settings_Account", "\uE77B"), ("Settings_Reminders", "\uEA8F"), ("Settings_Sync", "\uE8EE"), ("Settings_CalendarApps", "\uE787")];
 
     private readonly ListView _nav = new() { SelectionMode = ListViewSelectionMode.Single };
     private readonly StackPanel _page = new() { MaxWidth = 780, HorizontalAlignment = HorizontalAlignment.Left, Padding = new(40, 20, 40, 24), Spacing = 4 };
@@ -86,6 +86,7 @@ public sealed partial class SettingsView : UserControl
             case "Settings_General": General(); break;
             case "Settings_Account": Account(); break;
             case "Settings_Reminders": Remindering(); break;
+            case "Settings_CalendarApps": CalendarApps(); break;
             default: Syncing(); break;
         }
         _page.Children.Add(_notice);

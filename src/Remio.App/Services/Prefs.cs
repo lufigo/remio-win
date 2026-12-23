@@ -9,6 +9,7 @@ public static class Prefs
     private static string Get(string key, string fallback) => ApplicationData.Current.LocalSettings.Values[key] as string ?? fallback;
     private static void Set(string key, string value) => ApplicationData.Current.LocalSettings.Values[key] = value;
 
+    public static string CalendarView { get => Get("calendar_view", ""); set => Set("calendar_view", value); }
     public static string DefaultList { get => Get("default_list", ""); set => Set("default_list", value); }
     public static TimeOnly AllDay
     {

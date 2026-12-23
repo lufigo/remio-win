@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using Remio.Core.Calendar;
 using Remio.Core.Net;
 using Remio.Core.Store;
 using Remio.Core.Sync;
@@ -72,7 +73,11 @@ public sealed class Session
         try
         {
             var today = Day.Format(DateOnly.FromDateTime(DateTime.Now));
-            if (IsSignedIn) Reminders.Plan(new Library(Database.Records(), today), UserId);
+            if (IsSignedIn)
+            {
+                var records = Database.Records();
+                Reminders.Plan(new Library(records, today), UserId, new CalendarData(records, UserId ?? ""));
+            }
         }
         catch (Exception e) { Write("reminders " + e.GetType().Name); }
     }

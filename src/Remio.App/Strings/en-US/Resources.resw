@@ -383,4 +383,235 @@
   <data name="Notes_Unmake" xml:space="preserve"><value>Stop being a template</value></data>
   <data name="Notes_What" xml:space="preserve"><value>What to export</value></data>
   <data name="Notes_Window" xml:space="preserve"><value>Open in a new window</value></data>
+  <data name="Cal_AllDay" xml:space="preserve"><value>all day</value></data>
+  <data name="Cal_Busy" xml:space="preserve"><value>busy only</value></data>
+  <data name="Cal_BusyEvent" xml:space="preserve"><value>Busy</value></data>
+  <data name="Cal_Join" xml:space="preserve"><value>Join</value></data>
+  <data name="Cal_Mine" xml:space="preserve"><value>My calendars</value></data>
+  <data name="Cal_More" xml:space="preserve"><value>+{0} more</value></data>
+  <data name="Cal_New" xml:space="preserve"><value>New event</value></data>
+  <data name="Cal_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Cal_NextMonth" xml:space="preserve"><value>Next month</value></data>
+  <data name="Cal_NothingFound" xml:space="preserve"><value>Nothing found.</value></data>
+  <data name="Cal_NothingPlanned" xml:space="preserve"><value>Nothing planned.</value></data>
+  <data name="Cal_Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Cal_PreviousMonth" xml:space="preserve"><value>Previous month</value></data>
+  <data name="Cal_Search" xml:space="preserve"><value>Search calendar (Ctrl+K)</value></data>
+  <data name="Cal_Shared" xml:space="preserve"><value>Shared with me</value></data>
+  <data name="Cal_TaskIn" xml:space="preserve"><value>Task · {0}</value></data>
+  <data name="Cal_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Cal_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="Cal_Untitled" xml:space="preserve"><value>(no title)</value></data>
+  <data name="Cal_View_Agenda" xml:space="preserve"><value>Agenda</value></data>
+  <data name="Cal_View_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="Cal_View_Month" xml:space="preserve"><value>Month</value></data>
+  <data name="Cal_View_Week" xml:space="preserve"><value>Week</value></data>
+  <data name="Cal_View_Year" xml:space="preserve"><value>Year</value></data>
+  <data name="Cal_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Cal_Alarm_After" xml:space="preserve"><value>{0} minutes after the start</value></data>
+  <data name="Cal_Alarm_AtStart" xml:space="preserve"><value>At the start</value></data>
+  <data name="Cal_Alarm_Day" xml:space="preserve"><value>1 day before</value></data>
+  <data name="Cal_Alarm_DayBefore" xml:space="preserve"><value>The day before at {0}</value></data>
+  <data name="Cal_Alarm_Days" xml:space="preserve"><value>{0} days before</value></data>
+  <data name="Cal_Alarm_DaysBefore" xml:space="preserve"><value>{0} days before at {1}</value></data>
+  <data name="Cal_Alarm_Hour" xml:space="preserve"><value>1 hour before</value></data>
+  <data name="Cal_Alarm_Hours" xml:space="preserve"><value>{0} h before</value></data>
+  <data name="Cal_Alarm_Minutes" xml:space="preserve"><value>{0} minutes before</value></data>
+  <data name="Cal_Alarm_SameDay" xml:space="preserve"><value>The same day at {0}</value></data>
+  <data name="Cal_Alarm_Week" xml:space="preserve"><value>1 week before</value></data>
+  <data name="Cal_AllFree" xml:space="preserve"><value>When everyone is free</value></data>
+  <data name="Cal_Attendees" xml:space="preserve"><value>Attendees ({0})</value></data>
+  <data name="Cal_BadTimes" xml:space="preserve"><value>Check the times</value></data>
+  <data name="Cal_Calendar" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Cal_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Cal_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Cal_DeleteTitle" xml:space="preserve"><value>Delete the event</value></data>
+  <data name="Cal_Deleted" xml:space="preserve"><value>The event is in the trash.</value></data>
+  <data name="Cal_Duration" xml:space="preserve"><value>Duration</value></data>
+  <data name="Cal_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Cal_EditTitle" xml:space="preserve"><value>Edit event</value></data>
+  <data name="Cal_End" xml:space="preserve"><value>End</value></data>
+  <data name="Cal_EndBeforeStart" xml:space="preserve"><value>The end is before the start.</value></data>
+  <data name="Cal_EndTime" xml:space="preserve"><value>End time</value></data>
+  <data name="Cal_FindTime" xml:space="preserve"><value>Find a time</value></data>
+  <data name="Cal_Hours" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Cal_Maps" xml:space="preserve"><value>Maps</value></data>
+  <data name="Cal_Minutes" xml:space="preserve"><value>{0} minutes</value></data>
+  <data name="Cal_Name" xml:space="preserve"><value>Title</value></data>
+  <data name="Cal_NeedsServer" xml:space="preserve"><value>This needs a connection to the server.</value></data>
+  <data name="Cal_NoReminder" xml:space="preserve"><value>No reminder</value></data>
+  <data name="Cal_NoTime" xml:space="preserve"><value>No free time in the next eight days.</value></data>
+  <data name="Cal_NotShared" xml:space="preserve"><value>does not share free time, suggestions leave them out</value></data>
+  <data name="Cal_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Cal_OpenLink" xml:space="preserve"><value>Open</value></data>
+  <data name="Cal_People" xml:space="preserve"><value>Attendees</value></data>
+  <data name="Cal_PeopleHint" xml:space="preserve"><value>Name or e-mail</value></data>
+  <data name="Cal_Place" xml:space="preserve"><value>Place or video call</value></data>
+  <data name="Cal_PlaceHint" xml:space="preserve"><value>Add</value></data>
+  <data name="Cal_Reminder" xml:space="preserve"><value>Reminder</value></data>
+  <data name="Cal_Remove" xml:space="preserve"><value>Remove: {0}</value></data>
+  <data name="Cal_Repeat" xml:space="preserve"><value>Repeat</value></data>
+  <data name="Cal_Repeat_Biweekly" xml:space="preserve"><value>Every two weeks</value></data>
+  <data name="Cal_Repeat_Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Cal_Repeat_Daily" xml:space="preserve"><value>Every day</value></data>
+  <data name="Cal_Repeat_Monthly" xml:space="preserve"><value>Every month</value></data>
+  <data name="Cal_Repeat_None" xml:space="preserve"><value>Does not repeat</value></data>
+  <data name="Cal_Repeat_Weekdays" xml:space="preserve"><value>Every weekday</value></data>
+  <data name="Cal_Repeat_Weekly" xml:space="preserve"><value>Every week</value></data>
+  <data name="Cal_Repeat_Yearly" xml:space="preserve"><value>Every year</value></data>
+  <data name="Cal_Repeats" xml:space="preserve"><value>This event repeats.</value></data>
+  <data name="Cal_Response_accepted" xml:space="preserve"><value>Coming</value></data>
+  <data name="Cal_Response_declined" xml:space="preserve"><value>Not coming</value></data>
+  <data name="Cal_Response_needs_action" xml:space="preserve"><value>No answer</value></data>
+  <data name="Cal_Response_tentative" xml:space="preserve"><value>Maybe</value></data>
+  <data name="Cal_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cal_SaveTitle" xml:space="preserve"><value>Save the change</value></data>
+  <data name="Cal_Scope_All" xml:space="preserve"><value>All events</value></data>
+  <data name="Cal_Scope_Following" xml:space="preserve"><value>This and following</value></data>
+  <data name="Cal_Scope_This" xml:space="preserve"><value>Only this event</value></data>
+  <data name="Cal_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Cal_StartTime" xml:space="preserve"><value>Start time</value></data>
+  <data name="Cal_Use" xml:space="preserve"><value>Use</value></data>
+  <data name="Cal_WorkOnly" xml:space="preserve"><value>Working hours only</value></data>
+  <data name="Cal_You" xml:space="preserve"><value>You</value></data>
+  <data name="Cal_Zone" xml:space="preserve"><value>Time zone</value></data>
+  <data name="Apps_Created" xml:space="preserve"><value>Created {0}</value></data>
+  <data name="Apps_Disabled" xml:space="preserve"><value>CalDAV access is turned off on this server.</value></data>
+  <data name="Apps_Lead" xml:space="preserve"><value>Passwords for apps that connect over CalDAV.</value></data>
+  <data name="Apps_Name" xml:space="preserve"><value>Name of the app or device</value></data>
+  <data name="Apps_New" xml:space="preserve"><value>New password</value></data>
+  <data name="Apps_Once" xml:space="preserve"><value>The password is shown only now. Enter it in the app.</value></data>
+  <data name="Apps_Passwords" xml:space="preserve"><value>App passwords</value></data>
+  <data name="Apps_Revoke" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Apps_RevokeText" xml:space="preserve"><value>The app “{0}” will stop syncing.</value></data>
+  <data name="Apps_Server" xml:space="preserve"><value>Server address</value></data>
+  <data name="Apps_ServerHint" xml:space="preserve"><value>Enter it in your calendar app</value></data>
+  <data name="Apps_Used" xml:space="preserve"><value>Last used {0}</value></data>
+  <data name="Apps_User" xml:space="preserve"><value>User name</value></data>
+  <data name="Cal_AddCalendar" xml:space="preserve"><value>Add a calendar…</value></data>
+  <data name="Cal_AddPerson" xml:space="preserve"><value>Add a person</value></data>
+  <data name="Cal_Address" xml:space="preserve"><value>Calendar address</value></data>
+  <data name="Cal_AllDayEvents" xml:space="preserve"><value>All-day events</value></data>
+  <data name="Cal_CalDavAccount" xml:space="preserve"><value>CalDAV account</value></data>
+  <data name="Cal_CalendarDeleted" xml:space="preserve"><value>The calendar is in the trash.</value></data>
+  <data name="Cal_ChooseFile" xml:space="preserve"><value>Choose a file…</value></data>
+  <data name="Cal_Color" xml:space="preserve"><value>Colour</value></data>
+  <data name="Cal_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Cal_Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Cal_DeleteCalendar" xml:space="preserve"><value>Delete calendar…</value></data>
+  <data name="Cal_DeleteCalendarText" xml:space="preserve"><value>“{0}” and its events go to the trash, for everyone you share it with.</value></data>
+  <data name="Cal_Disconnect" xml:space="preserve"><value>Disconnect…</value></data>
+  <data name="Cal_DisconnectConfirm" xml:space="preserve"><value>Really disconnect</value></data>
+  <data name="Cal_DisconnectText" xml:space="preserve"><value>Its calendars go to the trash in remio and stay on the server.</value></data>
+  <data name="Cal_DisconnectTitle" xml:space="preserve"><value>Disconnect the account</value></data>
+  <data name="Cal_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Cal_Every_1440" xml:space="preserve"><value>Once a day</value></data>
+  <data name="Cal_Every_15" xml:space="preserve"><value>Every 15 minutes</value></data>
+  <data name="Cal_Every_360" xml:space="preserve"><value>Every 6 hours</value></data>
+  <data name="Cal_Every_60" xml:space="preserve"><value>Every hour</value></data>
+  <data name="Cal_File" xml:space="preserve"><value>File</value></data>
+  <data name="Cal_FromFileHint" xml:space="preserve"><value>Events from an .ics file go into the calendar you pick. You see a preview first.</value></data>
+  <data name="Cal_IcsFor" xml:space="preserve"><value>To subscribe in another app</value></data>
+  <data name="Cal_IcsLink" xml:space="preserve"><value>ICS link</value></data>
+  <data name="Cal_IcsMake" xml:space="preserve"><value>Create link</value></data>
+  <data name="Cal_IcsRevoke" xml:space="preserve"><value>Revoke link</value></data>
+  <data name="Cal_IcsWarning" xml:space="preserve"><value>Whoever has it sees the calendar.</value></data>
+  <data name="Cal_Import" xml:space="preserve"><value>Import events…</value></data>
+  <data name="Cal_ImportButton" xml:space="preserve"><value>Import</value></data>
+  <data name="Cal_ImportCounts" xml:space="preserve"><value>New: {0} · Changed: {1} · Unchanged: {2}</value></data>
+  <data name="Cal_ImportHint" xml:space="preserve"><value>Events with the same UID are updated. The import can be undone.</value></data>
+  <data name="Cal_ImportWarnings" xml:space="preserve"><value>Warnings about the file: {0}. Broken events are skipped.</value></data>
+  <data name="Cal_Import_changed" xml:space="preserve"><value>changed</value></data>
+  <data name="Cal_Import_new" xml:space="preserve"><value>new</value></data>
+  <data name="Cal_Import_same" xml:space="preserve"><value>unchanged</value></data>
+  <data name="Cal_Imported" xml:space="preserve"><value>Events imported.</value></data>
+  <data name="Cal_Into" xml:space="preserve"><value>Into calendar</value></data>
+  <data name="Cal_LastError" xml:space="preserve"><value>Last error</value></data>
+  <data name="Cal_LastSync" xml:space="preserve"><value>Last synced</value></data>
+  <data name="Cal_Leave" xml:space="preserve"><value>Leave calendar…</value></data>
+  <data name="Cal_LeaveButton" xml:space="preserve"><value>Leave</value></data>
+  <data name="Cal_LeaveText" xml:space="preserve"><value>You will no longer see “{0}”.</value></data>
+  <data name="Cal_NameOptional" xml:space="preserve"><value>Name (optional)</value></data>
+  <data name="Cal_Never" xml:space="preserve"><value>never yet</value></data>
+  <data name="Cal_NewEventReminder" xml:space="preserve"><value>Reminder for new events</value></data>
+  <data name="Cal_NotifyChanges" xml:space="preserve"><value>Notify me of changes by others</value></data>
+  <data name="Cal_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Cal_Pending" xml:space="preserve"><value>Waiting to be sent</value></data>
+  <data name="Cal_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Cal_Refused" xml:space="preserve"><value>The server refused ({0}).</value></data>
+  <data name="Cal_Region" xml:space="preserve"><value>Country</value></data>
+  <data name="Cal_RepeatsShort" xml:space="preserve"><value>repeats</value></data>
+  <data name="Cal_Role_busy" xml:space="preserve"><value>Sees busy only</value></data>
+  <data name="Cal_Role_owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Cal_Role_read" xml:space="preserve"><value>Can read</value></data>
+  <data name="Cal_Role_remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Cal_Role_write" xml:space="preserve"><value>Can edit</value></data>
+  <data name="Cal_RolesHint" xml:space="preserve"><value>Can edit changes events. Can read sees details. Busy sees only times without titles.</value></data>
+  <data name="Cal_ServerAddress" xml:space="preserve"><value>Server address</value></data>
+  <data name="Cal_Settings" xml:space="preserve"><value>Calendar settings…</value></data>
+  <data name="Cal_SyncNow" xml:space="preserve"><value>Sync now</value></data>
+  <data name="Cal_TabAddress" xml:space="preserve"><value>From address</value></data>
+  <data name="Cal_TabCalDav" xml:space="preserve"><value>CalDAV account</value></data>
+  <data name="Cal_TabFile" xml:space="preserve"><value>From file</value></data>
+  <data name="Cal_TabGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="Cal_TabHolidays" xml:space="preserve"><value>Holidays</value></data>
+  <data name="Cal_TabNew" xml:space="preserve"><value>New calendar</value></data>
+  <data name="Cal_TabSharing" xml:space="preserve"><value>Sharing</value></data>
+  <data name="Cal_TabSource" xml:space="preserve"><value>Source</value></data>
+  <data name="Cal_TooBig" xml:space="preserve"><value>The file is larger than 5 MB.</value></data>
+  <data name="Cal_UndoImport" xml:space="preserve"><value>Undo import</value></data>
+  <data name="Cal_User" xml:space="preserve"><value>User name</value></data>
+  <data name="Settings_CalendarApps" xml:space="preserve"><value>Calendar apps</value></data>
+  <data name="Book_Address" xml:space="preserve"><value>Address or link</value></data>
+  <data name="Book_Approval" xml:space="preserve"><value>I approve bookings by hand</value></data>
+  <data name="Book_Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Book_Buffer" xml:space="preserve"><value>Break between meetings</value></data>
+  <data name="Book_CopyLink" xml:space="preserve"><value>Copy link</value></data>
+  <data name="Book_Days" xml:space="preserve"><value>{0} days</value></data>
+  <data name="Book_Decline" xml:space="preserve"><value>Decline</value></data>
+  <data name="Book_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Book_Duration" xml:space="preserve"><value>Length</value></data>
+  <data name="Book_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Book_Hosts" xml:space="preserve"><value>Hosts</value></data>
+  <data name="Book_Hosts_collective" xml:space="preserve"><value>Together</value></data>
+  <data name="Book_Hosts_round_robin" xml:space="preserve"><value>In turns</value></data>
+  <data name="Book_Hosts_solo" xml:space="preserve"><value>Only me</value></data>
+  <data name="Book_Hours" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Book_Lead" xml:space="preserve"><value>Send the link of a meeting type and the guest picks a free time.</value></data>
+  <data name="Book_NewType" xml:space="preserve"><value>New meeting type</value></data>
+  <data name="Book_NoBuffer" xml:space="preserve"><value>None</value></data>
+  <data name="Book_NoTypes" xml:space="preserve"><value>No meeting type yet.</value></data>
+  <data name="Book_Notice" xml:space="preserve"><value>At least ahead</value></data>
+  <data name="Book_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Book_On" xml:space="preserve"><value>On</value></data>
+  <data name="Book_OwnHours" xml:space="preserve"><value>Own hours</value></data>
+  <data name="Book_Pending" xml:space="preserve"><value>Waiting for approval ({0})</value></data>
+  <data name="Book_Place" xml:space="preserve"><value>Location</value></data>
+  <data name="Book_Place_none" xml:space="preserve"><value>No location</value></data>
+  <data name="Book_Place_phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Book_Place_place" xml:space="preserve"><value>In person</value></data>
+  <data name="Book_Place_video" xml:space="preserve"><value>Video call</value></data>
+  <data name="Book_Propose" xml:space="preserve"><value>Propose another time</value></data>
+  <data name="Book_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Book_Types" xml:space="preserve"><value>Meeting types</value></data>
+  <data name="Book_Unavailable" xml:space="preserve"><value>Bookings are not available on this server. They need e-mail sending.</value></data>
+  <data name="Book_Upcoming" xml:space="preserve"><value>Upcoming</value></data>
+  <data name="Book_When" xml:space="preserve"><value>When it can be booked</value></data>
+  <data name="Book_WorkHours" xml:space="preserve"><value>Working hours</value></data>
+  <data name="Free_Busy" xml:space="preserve"><value>What makes me busy</value></data>
+  <data name="Free_Count" xml:space="preserve"><value>Count my free time</value></data>
+  <data name="Free_CountHint" xml:space="preserve"><value>Booking pages offer only free times.</value></data>
+  <data name="Free_From" xml:space="preserve"><value>From</value></data>
+  <data name="Free_Hours" xml:space="preserve"><value>Working hours (7:00–21:00), {0}</value></data>
+  <data name="Free_Lead" xml:space="preserve"><value>Changes are saved at once.</value></data>
+  <data name="Free_Off" xml:space="preserve"><value>off</value></data>
+  <data name="Free_People" xml:space="preserve"><value>People on the server</value></data>
+  <data name="Free_SetOff" xml:space="preserve"><value>Day off</value></data>
+  <data name="Free_To" xml:space="preserve"><value>To</value></data>
+  <data name="Free_Visibility_instance" xml:space="preserve"><value>Only busy or free</value></data>
+  <data name="Free_Visibility_nobody" xml:space="preserve"><value>Nobody</value></data>
+  <data name="Free_Who" xml:space="preserve"><value>Who sees that I am busy</value></data>
+  <data name="Plan_Bookings" xml:space="preserve"><value>Bookings</value></data>
+  <data name="Plan_FreeTime" xml:space="preserve"><value>Free time</value></data>
+  <data name="Plan_Title" xml:space="preserve"><value>Planning</value></data>
 </root>

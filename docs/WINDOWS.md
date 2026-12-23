@@ -1,6 +1,6 @@
 # remio – Windows
 
-Klient pro Windows: všechny funkce Mac aplikace, vzhled typický pro Windows 11. Stav: etapa 1 (přihlášení, synchronizace, Úkoly) schválená 2026-12-23, Poznámky a Kalendář zatím nejsou.
+Klient pro Windows: všechny funkce Mac aplikace, vzhled typický pro Windows 11. Stav: etapa 1 (přihlášení, synchronizace, Úkoly), etapa 2 (Poznámky) a etapa 3 (Kalendář a rezervace) schválené 2026-12-23.
 
 Funkce a chování Macu, ze kterých se vychází, popisují [docs/APPLE.md](https://github.com/lufigo/remio/blob/main/docs/APPLE.md) a [docs/CALENDAR.md](https://github.com/lufigo/remio/blob/main/docs/CALENDAR.md) v hlavním repu. Texty v aplikaci se řídí Microsoft Writing Style Guide (velká písmena jen na začátku, krátké popisky).
 

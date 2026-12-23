@@ -40,10 +40,15 @@ public sealed record ListRemoved(
     [property: JsonPropertyName("list_id")] string ListId,
     [property: JsonPropertyName("seq")] long Seq);
 
+public sealed record CalendarRemoved(
+    [property: JsonPropertyName("calendar_id")] string CalendarId,
+    [property: JsonPropertyName("seq")] long Seq);
+
 public sealed class PullResponse
 {
     [JsonPropertyName("records")] public List<Rec> Records { get; set; } = [];
     [JsonPropertyName("list_removed")] public List<ListRemoved> ListRemoved { get; set; } = [];
+    [JsonPropertyName("calendar_removed")] public List<CalendarRemoved> CalendarRemoved { get; set; } = [];
     [JsonPropertyName("next_cursor")] public long NextCursor { get; set; }
     [JsonPropertyName("has_more")] public bool HasMore { get; set; }
     [JsonPropertyName("server_hlc")] public string? ServerHlc { get; set; }

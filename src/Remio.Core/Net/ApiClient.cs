@@ -81,7 +81,7 @@ public sealed partial class ApiClient : ISyncTransport
     }
 
     public Task<PullResponse> PullAsync(long cursor, CancellationToken ct = default) =>
-        Send<PullResponse>(HttpMethod.Get, $"sync/pull?cursor={cursor}&limit=500", ct: ct);
+        Send<PullResponse>(HttpMethod.Get, $"sync/pull?cursor={cursor}&limit=500&modules={Entities.Modules}", ct: ct);
 
     public Task<PushResponse> PushAsync(string deviceId, IReadOnlyList<Change> changes, CancellationToken ct = default) =>
         Send<PushResponse>(HttpMethod.Post, "sync/push", new { device_id = deviceId, changes }, ct: ct);

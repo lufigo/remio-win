@@ -43,6 +43,7 @@ public sealed partial class HomePage : Page
     {
         InitializeComponent();
         Notes.SearchDropped += () => SearchBox.Text = "";
+        Calendar.TaskPicked += ShowTask;
         TasksView.ItemsSource = _rows;
         RepeatBox.ItemsSource = Enum.GetValues<RepeatPreset>().Select(p => Loc.Get("Repeat_" + p.ToString().ToLowerInvariant())).ToList();
         EarlyBox.ItemsSource = EarlyChoices.Select(m => Loc.Get("Early_" + m)).ToList();
@@ -111,6 +112,7 @@ public sealed partial class HomePage : Page
         };
         SyncText.Text = Loc.Get(key) + (s.Code is null ? "" : $" ({s.Code})");
         SyncDot.Fill = (Brush)Application.Current.Resources[brush];
+        Calendar.ShowSync(SyncText.Text, SyncDot.Fill);
     }
 
     /// Saves the edits locally and sends them in the background.
@@ -390,6 +392,11 @@ public sealed partial class HomePage : Page
             Notes.Search(SearchBox.Text);
             return;
         }
+        if (_module == Module.Calendar)
+        {
+            Calendar.Search(SearchBox.Text.Trim());
+            return;
+        }
         if (SearchBox.Text.Length > 0 && _mode == Mode.Trash) _mode = Mode.Smart;
         Refresh();
     }
@@ -419,6 +426,12 @@ public sealed partial class HomePage : Page
 
     private void NewTask_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
+        if (_module == Module.Calendar)
+        {
+            Calendar.AddEvent();
+            args.Handled = true;
+            return;
+        }
         AddBox.Focus(FocusState.Keyboard);
         args.Handled = true;
     }
@@ -578,6 +591,12 @@ public sealed partial class HomePage : Page
 
     private void Undo_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
+        if (_module == Module.Calendar && FocusManager.GetFocusedElement(XamlRoot) is not TextBox)
+        {
+            Calendar.Undo();
+            args.Handled = true;
+            return;
+        }
         // Ctrl+Z inside a text box stays the text box's own undo
         if (_deleted.Count == 0 || FocusManager.GetFocusedElement(XamlRoot) is TextBox) return;
         Undo();

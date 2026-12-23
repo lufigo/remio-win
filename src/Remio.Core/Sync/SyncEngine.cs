@@ -54,7 +54,8 @@ public sealed class SyncEngine
             var hlc = _clock.Tick();
             return new Change
             {
-                ChangeId = Uuid7.New(), Entity = e.Entity, Id = e.Id, ListId = e.ListId,
+                ChangeId = Uuid7.New(), Entity = e.Entity, Id = e.Id,
+                ListId = Entities.InCalendar(e.Entity) ? null : e.ListId, CalendarId = Entities.InCalendar(e.Entity) ? e.ListId : null,
                 Fields = (e.Fields ?? new Dictionary<string, object?>())
                     .ToDictionary(f => f.Key, f => new Field(JsonSerializer.SerializeToElement(f.Value), hlc)),
                 Deleted = e.Delete ? hlc : null, Restored = e.Restore ? hlc : null,
@@ -133,6 +134,12 @@ public sealed class SyncEngine
 
     private async Task Pull()
     {
+        // a module the app did not ask for before: its older records are behind the cursor
+        if (_db.GetMeta(LocalDatabase.Meta.Modules) != Entities.Modules)
+        {
+            _db.SetMeta(LocalDatabase.Meta.Cursor, "0");
+            _db.SetMeta(LocalDatabase.Meta.Modules, Entities.Modules);
+        }
         var cursor = long.TryParse(_db.GetMeta(LocalDatabase.Meta.Cursor), out var c) ? c : 0;
         while (true)
         {

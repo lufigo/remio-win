@@ -375,7 +375,7 @@ public sealed partial class HomePage
 
     // ---- settings and notifications ----
 
-    private enum Module { Tasks, Notes, Settings }
+    private enum Module { Tasks, Notes, Calendar, Settings }
 
     private void ShowSettings(bool show) => ShowModule(show ? Module.Settings : Module.Tasks);
 
@@ -386,24 +386,35 @@ public sealed partial class HomePage
         Sidebar.Visibility = Main.Visibility = module == Module.Tasks ? Visibility.Visible : Visibility.Collapsed;
         Settings.Visibility = module == Module.Settings ? Visibility.Visible : Visibility.Collapsed;
         Notes.Visibility = module == Module.Notes ? Visibility.Visible : Visibility.Collapsed;
+        Calendar.Visibility = module == Module.Calendar ? Visibility.Visible : Visibility.Collapsed;
         // the box in the title bar searches what is in front
-        SearchBox.PlaceholderText = Loc.Get(module == Module.Notes ? "Notes_Search" : "Search_Box/PlaceholderText");
+        SearchBox.PlaceholderText = Loc.Get(module switch { Module.Notes => "Notes_Search", Module.Calendar => "Cal_Search", _ => "Search_Box/PlaceholderText" });
         SearchBox.Text = "";
         _module = module;
         var active = (Brush)Application.Current.Resources["SubtleFillColorSecondaryBrush"];
         foreach (var (button, bar, own) in new (Button, FrameworkElement, Module)[]
-                 { (TasksRail, TasksBar, Module.Tasks), (NotesRail, NotesBar, Module.Notes), (SettingsRail, SettingsBar, Module.Settings) })
+                 { (TasksRail, TasksBar, Module.Tasks), (NotesRail, NotesBar, Module.Notes), (CalendarRail, CalendarBar, Module.Calendar), (SettingsRail, SettingsBar, Module.Settings) })
         {
             button.Background = own == module ? active : new SolidColorBrush(Microsoft.UI.Colors.Transparent);
             bar.Visibility = own == module ? Visibility.Visible : Visibility.Collapsed;
         }
         if (module == Module.Notes) Notes.Open();
+        if (module == Module.Calendar) Calendar.Open();
         else await Notes.Leave();
         if (module == Module.Settings) Settings.Open();
         else if (module == Module.Tasks) Refresh();
     }
 
     private void TasksRail_Click(object sender, RoutedEventArgs e) => ShowModule(Module.Tasks);
+    private void CalendarRail_Click(object sender, RoutedEventArgs e) => ShowModule(Module.Calendar);
+
+    /// A task picked in the calendar opens in its list.
+    private void ShowTask(TaskItem task)
+    {
+        (_mode, _id, _selected) = (Mode.List, task.ListId, task.Id);
+        ShowModule(Module.Tasks);
+    }
+
     private void NotesRail_Click(object sender, RoutedEventArgs e) => ShowModule(Module.Notes);
     private void SettingsRail_Click(object sender, RoutedEventArgs e) => ShowModule(Module.Settings);
 
@@ -413,6 +424,12 @@ public sealed partial class HomePage
         if (_solo || App.TakePending() is not { } uri) return;
         var query = uri.Query.TrimStart('?').Split('&').Select(p => p.Split('=', 2)).Where(p => p.Length == 2)
             .ToDictionary(p => p[0], p => Uri.UnescapeDataString(p[1]));
+        if (uri.AbsolutePath == "/event")
+        {
+            ShowModule(Module.Calendar);
+            if (query.TryGetValue("day", out var day) && DateOnly.TryParse(day, out var date)) Calendar.ShowDay(date);
+            return;
+        }
         if (!query.TryGetValue("id", out var id) || _lib.Task(id) is not { } t) return;
         if (uri.AbsolutePath == "/done")
         {

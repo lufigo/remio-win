@@ -31,6 +31,8 @@ public sealed class LocalDatabase : IDisposable
             CREATE TABLE IF NOT EXISTS outbox (n INTEGER PRIMARY KEY AUTOINCREMENT, change_id TEXT NOT NULL UNIQUE, json TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
             """);
+        using (var has = Command(null, "SELECT 1 FROM pragma_table_info('records') WHERE name = 'busy'"))
+            if (has.ExecuteScalar() is null) Run(null, "ALTER TABLE records ADD COLUMN busy INTEGER NOT NULL DEFAULT 0");
     }
 
     public string? GetMeta(string key)
@@ -137,10 +139,12 @@ public sealed class LocalDatabase : IDisposable
             using var t = _db.BeginTransaction();
             var items = page.Records.Select(r => (r.Seq, Rec: (Rec?)r, Removed: (string?)null))
                 .Concat(page.ListRemoved.Select(l => (l.Seq, Rec: (Rec?)null, Removed: (string?)l.ListId)))
+                .Concat(page.CalendarRemoved.Select(c => (c.Seq, Rec: (Rec?)null, Removed: (string?)c.CalendarId)))
                 .OrderBy(i => i.Seq);
             foreach (var i in items)
             {
-                if (i.Rec is { } rec) Put(t, Merge.Apply(Record(t, rec.Entity, rec.Id), rec));
+                if (i.Rec is { } rec) rec.ListId ??= rec.CalendarId ?? (rec.Entity == Entities.Calendar ? rec.Id : null);
+                if (i.Rec is { } incoming) Put(t, Merge.Apply(Record(t, incoming.Entity, incoming.Id), incoming));
                 else Run(t, "DELETE FROM records WHERE list_id = $p0", i.Removed!);
             }
             SetMeta(t, Meta.Cursor, page.NextCursor.ToString());
@@ -196,8 +200,8 @@ public sealed class LocalDatabase : IDisposable
         Run(t, "INSERT OR REPLACE INTO meta (k, v) VALUES ($p0, $p1)", key, value);
 
     private void Put(SqliteTransaction t, Rec r) =>
-        Run(t, "INSERT OR REPLACE INTO records (entity, id, list_id, seq, fields, deleted, restored) VALUES ($p0,$p1,$p2,$p3,$p4,$p5,$p6)",
-            r.Entity, r.Id, r.ListId, r.Seq, JsonSerializer.Serialize(r.Fields), r.Deleted, r.Restored);
+        Run(t, "INSERT OR REPLACE INTO records (entity, id, list_id, seq, fields, deleted, restored, busy) VALUES ($p0,$p1,$p2,$p3,$p4,$p5,$p6,$p7)",
+            r.Entity, r.Id, r.ListId, r.Seq, JsonSerializer.Serialize(r.Fields), r.Deleted, r.Restored, r.Busy ? 1 : 0);
 
     private Rec? Record(SqliteTransaction? t, string entity, string id)
     {
@@ -215,5 +219,6 @@ public sealed class LocalDatabase : IDisposable
         Fields = JsonSerializer.Deserialize<Dictionary<string, Field>>(r.GetString(4))!,
         Deleted = r.IsDBNull(5) ? null : r.GetString(5),
         Restored = r.IsDBNull(6) ? null : r.GetString(6),
+        Busy = r.GetInt64(7) != 0,
     };
 }

@@ -43,7 +43,7 @@ public partial class App : Application
     private static void Open(AppActivationArguments args)
     {
         if (args.Kind != ExtendedActivationKind.Protocol || args.Data is not IProtocolActivatedEventArgs p) return;
-        if (p.Uri.AbsolutePath is "/task" or "/done")
+        if (p.Uri.AbsolutePath is "/task" or "/done" or "/event")
         {
             Pending = p.Uri;
             Asked?.Invoke();
