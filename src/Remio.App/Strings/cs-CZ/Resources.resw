@@ -275,4 +275,112 @@
   <data name="Notes_Picture" xml:space="preserve"><value>Obrázek</value></data>
   <data name="Notes_PictureFailed" xml:space="preserve"><value>Obrázek se nepodařilo stáhnout.</value></data>
   <data name="Notes_FileFailed" xml:space="preserve"><value>Soubor se nepodařilo otevřít.</value></data>
+  <data name="Notes_AddComment" xml:space="preserve"><value>Přidat komentář</value></data>
+  <data name="Notes_AddProperty" xml:space="preserve"><value>Přidat vlastnost</value></data>
+  <data name="Notes_Backlinks" xml:space="preserve"><value>Odkazy sem</value></data>
+  <data name="Notes_Comment" xml:space="preserve"><value>Komentovat</value></data>
+  <data name="Notes_Comments" xml:space="preserve"><value>Komentáře</value></data>
+  <data name="Notes_CommentsCount" xml:space="preserve"><value>Komentáře ({0})</value></data>
+  <data name="Notes_Edited" xml:space="preserve"><value>Upraveno {0} v {1} · {2} slov</value></data>
+  <data name="Notes_Info" xml:space="preserve"><value>Informace</value></data>
+  <data name="Notes_InfoToggle" xml:space="preserve"><value>Zobrazit nebo skrýt informace</value></data>
+  <data name="Notes_NewComment" xml:space="preserve"><value>Nový komentář</value></data>
+  <data name="Notes_NewProperty" xml:space="preserve"><value>Nová vlastnost…</value></data>
+  <data name="Notes_Properties" xml:space="preserve"><value>Vlastnosti</value></data>
+  <data name="Notes_PropertyName" xml:space="preserve"><value>Název</value></data>
+  <data name="Notes_PropertyOptions" xml:space="preserve"><value>Možnosti, oddělené čárkou</value></data>
+  <data name="Notes_PropertyType" xml:space="preserve"><value>Typ</value></data>
+  <data name="Notes_RemoveProperty" xml:space="preserve"><value>Odebrat vlastnost</value></data>
+  <data name="Notes_Reopen" xml:space="preserve"><value>Znovu otevřít</value></data>
+  <data name="Notes_Replies_few" xml:space="preserve"><value>{0} odpovědi</value></data>
+  <data name="Notes_Replies_many" xml:space="preserve"><value>{0} odpovědí</value></data>
+  <data name="Notes_Replies_one" xml:space="preserve"><value>{0} odpověď</value></data>
+  <data name="Notes_Reply" xml:space="preserve"><value>Odpovědět</value></data>
+  <data name="Notes_Resolve" xml:space="preserve"><value>Vyřešit</value></data>
+  <data name="Notes_Resolved" xml:space="preserve"><value>Vyřešené ({0})</value></data>
+  <data name="Notes_Send" xml:space="preserve"><value>Odeslat</value></data>
+  <data name="Notes_Type_checkbox" xml:space="preserve"><value>Zaškrtávátko</value></data>
+  <data name="Notes_Type_date" xml:space="preserve"><value>Datum</value></data>
+  <data name="Notes_Type_multi" xml:space="preserve"><value>Více voleb</value></data>
+  <data name="Notes_Type_note" xml:space="preserve"><value>Poznámka</value></data>
+  <data name="Notes_Type_number" xml:space="preserve"><value>Číslo</value></data>
+  <data name="Notes_Type_select" xml:space="preserve"><value>Výběr</value></data>
+  <data name="Notes_Type_text" xml:space="preserve"><value>Text</value></data>
+  <data name="Notes_Type_url" xml:space="preserve"><value>Odkaz</value></data>
+  <data name="Notes_Type_user" xml:space="preserve"><value>Člověk</value></data>
+  <data name="Notes_Attach" xml:space="preserve"><value>Vložit obrázek nebo soubor</value></data>
+  <data name="Notes_LinkNote" xml:space="preserve"><value>Odkaz na poznámku</value></data>
+  <data name="Notes_Mention" xml:space="preserve"><value>Zmínka</value></data>
+  <data name="Notes_NoNotes" xml:space="preserve"><value>V kolekci nejsou další poznámky</value></data>
+  <data name="Notes_NoPeople" xml:space="preserve"><value>Nikoho tu nelze zmínit</value></data>
+  <data name="Notes_UploadFailed" xml:space="preserve"><value>Soubor {0} se nepodařilo nahrát.</value></data>
+  <data name="Notes_AddPerson" xml:space="preserve"><value>Přidat člověka</value></data>
+  <data name="Notes_Days_few" xml:space="preserve"><value>{0} dny</value></data>
+  <data name="Notes_Days_many" xml:space="preserve"><value>{0} dní</value></data>
+  <data name="Notes_Days_one" xml:space="preserve"><value>{0} den</value></data>
+  <data name="Notes_Done" xml:space="preserve"><value>Hotovo</value></data>
+  <data name="Notes_LinkCopied" xml:space="preserve"><value>Odkaz zkopírován</value></data>
+  <data name="Notes_LinkCopy" xml:space="preserve"><value>Kopírovat odkaz</value></data>
+  <data name="Notes_LinkExpiry" xml:space="preserve"><value>Platnost</value></data>
+  <data name="Notes_LinkFailed" xml:space="preserve"><value>Odkaz se nepodařilo vytvořit. Veřejné odkazy mohou být na serveru vypnuté.</value></data>
+  <data name="Notes_LinkMade" xml:space="preserve"><value>Odkaz z {0}</value></data>
+  <data name="Notes_LinkOnce" xml:space="preserve"><value>Odkaz se ukáže jen jednou. Ve schránce zůstane 10 minut a nesynchronizuje se do jiných zařízení.</value></data>
+  <data name="Notes_LinkPassword" xml:space="preserve"><value>Heslo</value></data>
+  <data name="Notes_LinkRevoke" xml:space="preserve"><value>Zrušit odkaz</value></data>
+  <data name="Notes_LinkUntil" xml:space="preserve"><value>platí do {0}</value></data>
+  <data name="Notes_Mentions" xml:space="preserve"><value>Zmínky</value></data>
+  <data name="Notes_MentionsLead" xml:space="preserve"><value>Poznámky, kde vás někdo zmínil.</value></data>
+  <data name="Notes_Never" xml:space="preserve"><value>Nikdy</value></data>
+  <data name="Notes_NoPassword" xml:space="preserve"><value>Bez hesla</value></data>
+  <data name="Notes_PasswordShort" xml:space="preserve"><value>Heslo musí mít aspoň 8 znaků.</value></data>
+  <data name="Notes_PersonHint" xml:space="preserve"><value>Jméno</value></data>
+  <data name="Notes_PublicLead" xml:space="preserve"><value>Kdokoli s odkazem může číst.</value></data>
+  <data name="Notes_PublicLink" xml:space="preserve"><value>Veřejný odkaz</value></data>
+  <data name="Notes_Role_editor" xml:space="preserve"><value>Upravuje</value></data>
+  <data name="Notes_Role_owner" xml:space="preserve"><value>Vlastník</value></data>
+  <data name="Notes_Role_viewer" xml:space="preserve"><value>Jen čte</value></data>
+  <data name="Notes_Search" xml:space="preserve"><value>Hledat v poznámkách (Ctrl+K)</value></data>
+  <data name="Notes_Share" xml:space="preserve"><value>Sdílet</value></data>
+  <data name="Notes_ShareFailed" xml:space="preserve"><value>Přidat se nepodařilo. Členové kolekce přístup už mají.</value></data>
+  <data name="Notes_ShareTitle" xml:space="preserve"><value>Sdílet poznámku</value></data>
+  <data name="Notes_Unshare" xml:space="preserve"><value>Odebrat</value></data>
+  <data name="Notes_You" xml:space="preserve"><value>{0} (vy)</value></data>
+  <data name="Notes_Blank" xml:space="preserve"><value>Prázdná poznámka</value></data>
+  <data name="Notes_BlankLead" xml:space="preserve"><value>Jen nadpis</value></data>
+  <data name="Notes_Bullets" xml:space="preserve"><value>Odrážky</value></data>
+  <data name="Notes_Callout" xml:space="preserve"><value>Upozornění</value></data>
+  <data name="Notes_CheckList" xml:space="preserve"><value>Zaškrtávací seznam</value></data>
+  <data name="Notes_Choose" xml:space="preserve"><value>Vybrat soubory</value></data>
+  <data name="Notes_Close" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="Notes_Code" xml:space="preserve"><value>Kód</value></data>
+  <data name="Notes_Create" xml:space="preserve"><value>Vytvořit</value></data>
+  <data name="Notes_DoExport" xml:space="preserve"><value>Exportovat</value></data>
+  <data name="Notes_Everything" xml:space="preserve"><value>Všechny moje poznámky</value></data>
+  <data name="Notes_Export" xml:space="preserve"><value>Export a import…</value></data>
+  <data name="Notes_ExportFailed" xml:space="preserve"><value>Export se nepodařil.</value></data>
+  <data name="Notes_ExportTitle" xml:space="preserve"><value>Exportovat poznámky</value></data>
+  <data name="Notes_FindFolder" xml:space="preserve"><value>Hledat složku</value></data>
+  <data name="Notes_FolderName" xml:space="preserve"><value>Název složky</value></data>
+  <data name="Notes_Format" xml:space="preserve"><value>Formát</value></data>
+  <data name="Notes_History" xml:space="preserve"><value>Historie verzí</value></data>
+  <data name="Notes_HistoryTitle" xml:space="preserve"><value>Historie verzí</value></data>
+  <data name="Notes_ImportFailed" xml:space="preserve"><value>Import se nepodařil.</value></data>
+  <data name="Notes_ImportLead" xml:space="preserve"><value>Importovat soubory Markdown</value></data>
+  <data name="Notes_Imported" xml:space="preserve"><value>Naimportováno: {0}</value></data>
+  <data name="Notes_More" xml:space="preserve"><value>Další možnosti</value></data>
+  <data name="Notes_Move" xml:space="preserve"><value>Přesunout…</value></data>
+  <data name="Notes_MoveHere" xml:space="preserve"><value>Přesunout sem</value></data>
+  <data name="Notes_MoveTitle" xml:space="preserve"><value>Přesunout „{0}“</value></data>
+  <data name="Notes_NoVersions" xml:space="preserve"><value>Zatím žádné verze.</value></data>
+  <data name="Notes_Numbered" xml:space="preserve"><value>Číslovaný seznam</value></data>
+  <data name="Notes_Quote" xml:space="preserve"><value>Citace</value></data>
+  <data name="Notes_Restore" xml:space="preserve"><value>Obnovit tuto verzi</value></data>
+  <data name="Notes_SaveTemplate" xml:space="preserve"><value>Uložit aktuální jako šablonu</value></data>
+  <data name="Notes_SaveVersion" xml:space="preserve"><value>Uložit verzi teď</value></data>
+  <data name="Notes_Templates" xml:space="preserve"><value>Nová poznámka ze šablony</value></data>
+  <data name="Notes_ThisFolder" xml:space="preserve"><value>Složku {0} ({1})</value></data>
+  <data name="Notes_ThisNote" xml:space="preserve"><value>Jen tuto poznámku</value></data>
+  <data name="Notes_Unmake" xml:space="preserve"><value>Zrušit šablonu</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>Co exportovat</value></data>
+  <data name="Notes_Window" xml:space="preserve"><value>Otevřít v novém okně</value></data>
 </root>

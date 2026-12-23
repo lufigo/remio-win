@@ -379,13 +379,17 @@ public sealed partial class HomePage
 
     private void ShowSettings(bool show) => ShowModule(show ? Module.Settings : Module.Tasks);
 
+    private Module _module;
+
     private async void ShowModule(Module module)
     {
         Sidebar.Visibility = Main.Visibility = module == Module.Tasks ? Visibility.Visible : Visibility.Collapsed;
         Settings.Visibility = module == Module.Settings ? Visibility.Visible : Visibility.Collapsed;
         Notes.Visibility = module == Module.Notes ? Visibility.Visible : Visibility.Collapsed;
-        // the box in the title bar searches tasks only so far
-        SearchBox.Visibility = module == Module.Notes ? Visibility.Collapsed : Visibility.Visible;
+        // the box in the title bar searches what is in front
+        SearchBox.PlaceholderText = Loc.Get(module == Module.Notes ? "Notes_Search" : "Search_Box/PlaceholderText");
+        SearchBox.Text = "";
+        _module = module;
         var active = (Brush)Application.Current.Resources["SubtleFillColorSecondaryBrush"];
         foreach (var (button, bar, own) in new (Button, FrameworkElement, Module)[]
                  { (TasksRail, TasksBar, Module.Tasks), (NotesRail, NotesBar, Module.Notes), (SettingsRail, SettingsBar, Module.Settings) })

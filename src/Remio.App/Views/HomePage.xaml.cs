@@ -42,6 +42,7 @@ public sealed partial class HomePage : Page
     public HomePage()
     {
         InitializeComponent();
+        Notes.SearchDropped += () => SearchBox.Text = "";
         TasksView.ItemsSource = _rows;
         RepeatBox.ItemsSource = Enum.GetValues<RepeatPreset>().Select(p => Loc.Get("Repeat_" + p.ToString().ToLowerInvariant())).ToList();
         EarlyBox.ItemsSource = EarlyChoices.Select(m => Loc.Get("Early_" + m)).ToList();
@@ -384,6 +385,11 @@ public sealed partial class HomePage : Page
     private void Search_Changed(object sender, TextChangedEventArgs e)
     {
         if (_filling) return;
+        if (_module == Module.Notes)
+        {
+            Notes.Search(SearchBox.Text);
+            return;
+        }
         if (SearchBox.Text.Length > 0 && _mode == Mode.Trash) _mode = Mode.Smart;
         Refresh();
     }

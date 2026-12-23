@@ -179,3 +179,73 @@ public class NoteEditorTests
         Assert.Equal("paragraph(abcd)", Show(doc.Read()));
     }
 }
+
+public sealed class NoteInsertTests
+{
+    private static YDoc Line(string text)
+    {
+        var doc = new YDoc();
+        doc.InsertElement([], 0, "paragraph");
+        NoteEditor.SetText(doc, [0], text);
+        return doc;
+    }
+
+    [Theory]
+    [InlineData(0, "@Jana |ahoj svete")]
+    [InlineData(5, "ahoj @Jana |svete")]
+    [InlineData(10, "ahoj svete@Jana |")]
+    public void AMentionGoesWhereTheCaretIs(int at, string expected)
+    {
+        using var doc = Line("ahoj svete");
+        var caret = NoteEditor.InsertInline(doc, [0], at, 0, "mention", new Dictionary<string, object?> { ["userId"] = "u", ["name"] = "Jana" });
+        var flat = NoteEditor.Flat(doc.Read()[0]);
+        Assert.Equal(expected, flat.Insert(caret.Offset, "|"));
+        Assert.Contains(doc.Read()[0].Children, c => c.Tag == "mention");
+    }
+
+    [Fact]
+    public void APictureGetsALineBehindIt()
+    {
+        using var doc = Line("text");
+        var caret = NoteEditor.InsertBlock(doc, [0], "image", new Dictionary<string, object?> { ["src"] = "/api/v1/notes/files/x" });
+        Assert.Equal(["paragraph", "image", "paragraph"], doc.Read().Select(n => n.Tag));
+        Assert.Equal([2], caret.Path);
+    }
+}
+
+public sealed class NoteStyleTests
+{
+    private static YDoc Line(string text)
+    {
+        var doc = new YDoc();
+        doc.InsertElement([], 0, "paragraph");
+        NoteEditor.SetText(doc, [0], text);
+        return doc;
+    }
+
+    [Theory]
+    [InlineData("blockquote")]
+    [InlineData("callout")]
+    public void ALineGoesIntoABoxAndOutAgain(string tag)
+    {
+        using var doc = Line("ahoj");
+        var caret = NoteEditor.ToggleWrap(doc, [0], tag, 2);
+        Assert.Equal(tag, doc.Read()[0].Tag);
+        Assert.Equal([0, 0], caret.Path);
+        caret = NoteEditor.ToggleWrap(doc, caret.Path, tag, 2);
+        Assert.Equal("paragraph", doc.Read()[0].Tag);
+        Assert.Equal([0], caret.Path);
+        Assert.Equal("ahoj", NoteEditor.Flat(doc.Read()[0]));
+    }
+
+    [Fact]
+    public void ALineBecomesCodeAndBack()
+    {
+        using var doc = Line("x = 1");
+        NoteEditor.ToggleCode(doc, [0], 0);
+        Assert.Equal("codeBlock", doc.Read()[0].Tag);
+        NoteEditor.ToggleCode(doc, [0], 0);
+        Assert.Equal("paragraph", doc.Read()[0].Tag);
+        Assert.Equal("x = 1", NoteEditor.Flat(doc.Read()[0]));
+    }
+}

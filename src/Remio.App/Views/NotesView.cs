@@ -15,7 +15,7 @@ namespace Remio_App.Views;
 /// The notes screen (design WinPoznamky): collections and folders, the notes of one, and the open note.
 public sealed partial class NotesView : UserControl
 {
-    private enum Scope { Folder, Shared, Trash }
+    private enum Scope { Folder, Shared, Trash, Mentions }
 
     private readonly ListView _tree = new() { SelectionMode = ListViewSelectionMode.None, IsItemClickEnabled = true };
     private readonly ListView _notes = new() { SelectionMode = ListViewSelectionMode.None, IsItemClickEnabled = true, Padding = new(6, 0, 6, 0) };
@@ -44,6 +44,7 @@ public sealed partial class NotesView : UserControl
         grid.ColumnDefinitions.Add(new() { Width = new(256) });
         grid.ColumnDefinitions.Add(new() { Width = new(300) });
         grid.ColumnDefinitions.Add(new());
+        grid.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
 
         _tree.Padding = new(4, 4, 8, 0);
         var narrow = new Style(typeof(ListViewItem)) { BasedOn = (Style)Application.Current.Resources["DefaultListViewItemStyle"] };
@@ -90,16 +91,26 @@ public sealed partial class NotesView : UserControl
         right.RowDefinitions.Add(new() { Height = GridLength.Auto });
         right.RowDefinitions.Add(new());
         BuildTools();
-        right.Children.Add(_tools);
+        right.Children.Add(Bar());
         Grid.SetRow(_problem, 1);
         right.Children.Add(_problem);
         BuildSelection();
         right.Children.Add(_keys);
         var scroll = new ScrollViewer { Content = _body };
+        // a box keeps the number of lines it was first drawn with, so a new width draws the note again
+        scroll.SizeChanged += (_, e) =>
+        {
+            if (e.NewSize.Width == e.PreviousSize.Width) return;
+            _body.Width = Math.Min(_body.MaxWidth, e.NewSize.Width);
+            Render(force: true);
+        };
         Grid.SetRow(scroll, 2);
         right.Children.Add(scroll);
         Grid.SetColumn(right, 2);
         grid.Children.Add(right);
+        var info = BuildInfoPane();
+        Grid.SetColumn(info, 3);
+        grid.Children.Add(info);
         Content = grid;
 
         Loaded += (_, _) =>
@@ -116,11 +127,40 @@ public sealed partial class NotesView : UserControl
         };
     }
 
+    /// The tools on one line; in a column too narrow for both halves the right one goes under the left.
+    private Grid Bar()
+    {
+        var bar = new Grid();
+        bar.ColumnDefinitions.Add(new());
+        bar.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+        bar.RowDefinitions.Add(new() { Height = GridLength.Auto });
+        bar.RowDefinitions.Add(new() { Height = GridLength.Auto });
+        Grid.SetColumn(_toolsRight, 1);
+        bar.Children.Add(_tools);
+        bar.Children.Add(_toolsRight);
+        void Place()
+        {
+            var any = new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity);
+            _tools.Measure(any);
+            _toolsRight.Measure(any);
+            var under = bar.ActualWidth > 0 && _tools.DesiredSize.Width + _toolsRight.DesiredSize.Width > bar.ActualWidth;
+            if (Grid.GetRow(_toolsRight) == (under ? 1 : 0)) return;
+            Grid.SetRow(_toolsRight, under ? 1 : 0);
+            Grid.SetColumn(_toolsRight, under ? 0 : 1);
+            Grid.SetColumnSpan(_toolsRight, under ? 2 : 1);
+        }
+        bar.SizeChanged += (_, _) => Place();
+        _toolsRight.SizeChanged += (_, _) => Place();
+        _tools.SizeChanged += (_, _) => Place();
+        return bar;
+    }
+
     public async void Open()
     {
         Store.Load();
         Draw();
         await Store.RefreshAsync();
+        _ = LoadMentions();
         if (_selected is not null && _open is null) Show(_selected);
     }
 
@@ -142,7 +182,7 @@ public sealed partial class NotesView : UserControl
         _syncDot.Fill = Theme(brush);
     }
 
-    private void OnChanged() => DispatcherQueue.TryEnqueue(Draw);
+    private void OnChanged() => DispatcherQueue.TryEnqueue(async () => { Draw(); await LoadAround(); await LoadMentions(); });
 
     // ---- drawing ----
 
@@ -191,6 +231,9 @@ public sealed partial class NotesView : UserControl
     {
         var items = new List<Grid>();
         var shared = tree.Data.Shared?.Count ?? 0;
+        var mentions = Row("\uE910", Loc.Get("Notes_Mentions"), _mentions.Count > 0 ? _mentions.Count.ToString(Culture) : "", 0, _scope == Scope.Mentions);
+        mentions.Tag = new Place(Scope.Mentions);
+        items.Add(mentions);
         var top = Row("\uE77B", Loc.Get("Notes_Shared"), shared > 0 ? shared.ToString(Culture) : "", 0, _scope == Scope.Shared);
         top.Tag = new Place(Scope.Shared);
         items.Add(top);
@@ -257,6 +300,8 @@ public sealed partial class NotesView : UserControl
 
     private void DrawNotes(NoteTree tree)
     {
+        _count.TextWrapping = TextWrapping.NoWrap;
+        if (DrawFound()) return;
         var rows = new List<FrameworkElement>();
         _newNote.Visibility = _scope == Scope.Folder && tree.Collection(_collection)?.CanEdit == true ? Visibility.Visible : Visibility.Collapsed;
         if (_scope == Scope.Trash)
@@ -347,6 +392,11 @@ public sealed partial class NotesView : UserControl
             return;
         }
         if (tag is not Place p) return;
+        if (_query.Length > 0)
+        {
+            (_query, _hits) = ("", []);
+            SearchDropped?.Invoke();
+        }
         (_scope, _collection, _folder) = (p.Scope, p.Collection ?? _collection, p.Folder);
         if (p.Folder is { } folder) _expanded.Add(folder);
         else if (p.Collection is { } c) _expanded.Add(c);
@@ -416,8 +466,11 @@ public sealed partial class NotesView : UserControl
         if (_open != note) return;
         _open = null;
         _caret = null;
-        note.Changed -= DrawNote;
+        note.Changed -= NoteChanged;
+        note.PeersChanged -= DrawPeers;
+        ForgetAround();
         Render(force: true);
+        DrawPeers();
         await note.CloseAsync();
         // the preview and the time of the change come with the tree
         _ = Store.RefreshAsync();
@@ -433,9 +486,12 @@ public sealed partial class NotesView : UserControl
         if (_selected != id || _open is not null || Session.Current.Api is not { } api) return;
         var me = new NotePeer(Session.Current.Database.GetMeta("user_name") ?? "", "#0067c0");
         _open = new NoteDocument(id, api, me, DispatcherQueue);
-        _open.Changed += DrawNote;
+        _open.Changed += NoteChanged;
+        _open.PeersChanged += DrawPeers;
         _open.Open();
         DrawNote();
+        DrawInfo();
+        await LoadAround();
     }
 
     private void Block(YNode n, int[] path, Panel into, bool title = false)

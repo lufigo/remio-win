@@ -129,6 +129,9 @@ public sealed class NoteDocument
     /// The content arrived or changed.
     public event Action? Changed;
 
+    /// Others opened or left the note.
+    public event Action? PeersChanged;
+
     public NoteDocument(string id, ApiClient api, NotePeer me, DispatcherQueue queue)
     {
         Id = id;
@@ -151,7 +154,11 @@ public sealed class NoteDocument
         _save.Tick += (_, _) => Save();
         _session.Changed += document =>
         {
-            if (!document) return;
+            if (!document)
+            {
+                PeersChanged?.Invoke();
+                return;
+            }
             _save.Start();
             Changed?.Invoke();
         };

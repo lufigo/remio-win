@@ -5,6 +5,7 @@ using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Remio.Core.Notes;
@@ -20,6 +21,7 @@ public sealed partial class NotesView
 {
     /// The boxes of the text blocks in reading order.
     private readonly List<(int[] Path, RichEditBox Box)> _lines = [];
+    private readonly StackPanel _toolsRight = new() { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Spacing = 2, Padding = new(8, 6, 8, 6), Visibility = Visibility.Collapsed };
     private readonly StackPanel _tools = new() { Orientation = Orientation.Horizontal, Spacing = 2, Padding = new(8, 6, 8, 6), Visibility = Visibility.Collapsed };
     private Microsoft.UI.Dispatching.DispatcherQueueTimer? _title;
     private NoteCaret? _caret;
@@ -29,8 +31,20 @@ public sealed partial class NotesView
 
     private bool CanWrite => _open is { Ready: true } note && Store.Tree?.CanEdit(note.Id) == true;
 
+    private ToggleButton _infoToggle = null!;
+
     private void BuildTools()
     {
+        _infoToggle = new ToggleButton
+        {
+            Content = new FontIcon { Glyph = "\uE89F", FontSize = 16 }, IsChecked = true, MinHeight = 32, Background = Clear, BorderThickness = new(0),
+        };
+        AutomationProperties.SetAutomationId(_infoToggle, "Notes_InfoToggle");
+        AutomationProperties.SetName(_infoToggle, Loc.Get("Notes_InfoToggle"));
+        ToolTipService.SetToolTip(_infoToggle, Loc.Get("Notes_InfoToggle"));
+        _infoToggle.Click += (_, _) => { _infoOpen = _infoToggle.IsChecked == true; DrawInfo(); };
+        _toolsRight.Children.Add(_infoToggle);
+
         Button Tool(object content, string name, Action? click = null)
         {
             var button = new Button
@@ -53,13 +67,40 @@ public sealed partial class NotesView
             item.Click += (_, _) => Restructure((doc, path, offset) => NoteEditor.SetKind(doc, path, level, offset));
             styles.Items.Add(item);
         }
+        foreach (var (key, shortcut, apply) in Styles())
+        {
+            if (key is null) continue;
+            var item = new MenuFlyoutItem { Text = Loc.Get(key), AllowFocusOnInteraction = false, KeyboardAcceleratorTextOverride = "Ctrl+Shift+" + shortcut.Name };
+            item.Click += (_, _) => Restructure(apply);
+            styles.Items.Add(item);
+        }
+        // the keys are written beside every style (design WinPoznamkaOkno)
+        for (var i = 0; i <= 3; i++) ((MenuFlyoutItem)styles.Items[i]).KeyboardAcceleratorTextOverride = "Ctrl+Shift+" + Styles()[i].Shortcut.Name;
         var style = Tool(Loc.Get("Notes_Text"), "Notes_Style");
         style.Flyout = styles;
         Tool(new FontIcon { Glyph = "\uE9D5", FontSize = 16 }, "Notes_Checklist",
             () => Restructure((doc, path, offset) => NoteEditor.ToggleList(doc, path, "taskList", offset)));
         Tool(new FontIcon { Glyph = "\uE8FD", FontSize = 16 }, "Notes_List",
             () => Restructure((doc, path, offset) => NoteEditor.ToggleList(doc, path, "bulletList", offset)));
+        BuildInsertTools(Tool);
     }
+
+    private delegate NoteCaret? Restyle(Remio.Core.Notes.YDoc doc, int[] path, int offset);
+
+    /// The styles and their keys: the first four (text and headings) are listed in the menu by level, the rest by name.
+    private static List<(string? Key, (Windows.System.VirtualKey Code, string Name) Shortcut, Func<Remio.Core.Notes.YDoc, int[], int, NoteCaret> Apply)> Styles() =>
+    [
+        (null, ((Windows.System.VirtualKey)'B', "B"), (d, p, o) => NoteEditor.SetKind(d, p, 0, o)),
+        (null, ((Windows.System.VirtualKey)'T', "T"), (d, p, o) => NoteEditor.SetKind(d, p, 1, o)),
+        (null, ((Windows.System.VirtualKey)'H', "H"), (d, p, o) => NoteEditor.SetKind(d, p, 2, o)),
+        (null, ((Windows.System.VirtualKey)'J', "J"), (d, p, o) => NoteEditor.SetKind(d, p, 3, o)),
+        ("Notes_Code", ((Windows.System.VirtualKey)'M', "M"), NoteEditor.ToggleCode),
+        ("Notes_Bullets", (Windows.System.VirtualKey.Number7, "7"), (d, p, o) => NoteEditor.ToggleList(d, p, "bulletList", o)),
+        ("Notes_Numbered", (Windows.System.VirtualKey.Number9, "9"), (d, p, o) => NoteEditor.ToggleList(d, p, "orderedList", o)),
+        ("Notes_CheckList", ((Windows.System.VirtualKey)'L', "L"), (d, p, o) => NoteEditor.ToggleList(d, p, "taskList", o)),
+        ("Notes_Quote", ((Windows.System.VirtualKey)'Q', "Q"), (d, p, o) => NoteEditor.ToggleWrap(d, p, "blockquote", o)),
+        ("Notes_Callout", ((Windows.System.VirtualKey)'U', "U"), (d, p, o) => NoteEditor.ToggleWrap(d, p, "callout", o)),
+    ];
 
     /// The title is the first line (D-065); the server is told shortly after it stops changing.
     private void TitleLater()
@@ -182,7 +223,7 @@ public sealed partial class NotesView
             var content = Clipboard.GetContent();
             if (content.Contains(StandardDataFormats.Text)) PasteText(path, box, await content.GetTextAsync());
         };
-        if (TableAt(path) is { } cell) box.ContextFlyout = CellMenu(path, box, cell);
+        box.ContextFlyout = LineMenu(path, box, TableAt(path));
         _lines.Add((path, box));
         return box;
     }
@@ -234,7 +275,7 @@ public sealed partial class NotesView
         Render(force: true);
     }
 
-    private MenuFlyout CellMenu(int[] path, RichEditBox box, Cell cell)
+    private MenuFlyout LineMenu(int[] path, RichEditBox box, Cell? at)
     {
         var menu = new MenuFlyout();
         void Add(string key, Action action, bool writes = true)
@@ -250,6 +291,12 @@ public sealed partial class NotesView
             var content = Clipboard.GetContent();
             if (content.Contains(StandardDataFormats.Text)) PasteText(path, box, await content.GetTextAsync());
         });
+        Add("Notes_Comment", () =>
+        {
+            var marked = box.Document.Selection.Text.Replace('\r', ' ').Trim();
+            if (marked.Length > 0) CommentOn(marked);
+        }, writes: false);
+        if (at is not { } cell) return menu;
         menu.Items.Add(new MenuFlyoutSeparator());
         int[] Line(int row, int column) => [.. cell.Table, row, column, 0];
         Add("Notes_RowAbove", () => ChangeTable(d => NoteEditor.InsertRow(d, cell.Table, cell.Row), Line(cell.Row, cell.Column)));
@@ -291,6 +338,12 @@ public sealed partial class NotesView
         var (start, end) = (selection.StartPosition, selection.EndPosition);
         var length = TextOf(box).Length;
         var index = _lines.FindIndex(l => l.Box == box);
+        if (Held(VirtualKey.Control) && Held(VirtualKey.Shift) && Styles().FirstOrDefault(s => s.Shortcut.Code == e.Key) is { Apply: { } apply })
+        {
+            e.Handled = true;
+            Restructure(apply.Invoke);
+            return;
+        }
 
         void Go(int to, bool atEnd)
         {
@@ -416,13 +469,30 @@ public sealed partial class NotesView
         });
     }
 
-    private string Signature() => _open is null ? "" : JsonSerializer.Serialize(_open.Doc.Read()) + CanWrite;
+    private string Signature() => _open is null ? "" : JsonSerializer.Serialize(_open.Doc.Read()) + CanWrite + string.Join("|", Chips());
+
+    /// The document changed: the text, or the values of the properties shown beside it.
+    private void NoteChanged()
+    {
+        Render(force: false);
+        // not while something is being written in the panel
+        if (!_commentsOpen) DrawInfo();
+    }
 
     private void DrawNote() => Render(force: false);
 
+    private void AddChips()
+    {
+        var chips = Chips();
+        if (chips.Count == 0) return;
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new(0, 0, 0, 6) };
+        foreach (var chip in chips) row.Children.Add(Pill(chip));
+        _body.Children.Add(row);
+    }
+
     private void Render(bool force)
     {
-        if (_open is not { } note) { _body.Children.Clear(); _lines.Clear(); _tools.Visibility = Visibility.Collapsed; _drawn = ""; return; }
+        if (_open is not { } note) { _body.Children.Clear(); _lines.Clear(); _tools.Visibility = _toolsRight.Visibility = Visibility.Collapsed; _drawn = ""; return; }
         if (_typing) return;
         var signature = Signature();
         if (!force && signature == _drawn) return;
@@ -435,6 +505,8 @@ public sealed partial class NotesView
         _current = null;
         (_anchor, _end, _pressed) = (null, null, null);
         _tools.Visibility = CanWrite ? Visibility.Visible : Visibility.Collapsed;
+        _toolsRight.Visibility = Visibility.Visible;
+        if (_share is not null) _share.Visibility = MayShare ? Visibility.Visible : Visibility.Collapsed;
 
         var changed = Store.Tree?.Node(note.Id)?.ChangedAt ?? Store.Tree?.Shared(note.Id)?.ChangedAt;
         if (NoteTree.Time(changed) is { } at)
@@ -443,7 +515,11 @@ public sealed partial class NotesView
                 Text = at.ToLocalTime().ToString(Loc.Get("Notes_Date"), Culture), FontSize = 12, Foreground = Theme("TextFillColorSecondaryBrush"),
             });
         var blocks = note.Doc.Read();
-        for (var i = 0; i < blocks.Count; i++) Block(blocks[i], [i], _body, i == 0);
+        for (var i = 0; i < blocks.Count; i++)
+        {
+            Block(blocks[i], [i], _body, i == 0);
+            if (i == 0) AddChips();
+        }
         // an empty note: a line to type in, the paragraph is made with the first letter
         if (blocks.Count == 0 && note.Ready) _body.Children.Add(Line(new YNode("paragraph", [], [], []), [0], 28, true));
 

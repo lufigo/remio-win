@@ -275,4 +275,112 @@
   <data name="Notes_Picture" xml:space="preserve"><value>Picture</value></data>
   <data name="Notes_PictureFailed" xml:space="preserve"><value>The picture could not be downloaded.</value></data>
   <data name="Notes_FileFailed" xml:space="preserve"><value>The file could not be opened.</value></data>
+  <data name="Notes_AddComment" xml:space="preserve"><value>Add a comment</value></data>
+  <data name="Notes_AddProperty" xml:space="preserve"><value>Add property</value></data>
+  <data name="Notes_Backlinks" xml:space="preserve"><value>Links here</value></data>
+  <data name="Notes_Comment" xml:space="preserve"><value>Comment</value></data>
+  <data name="Notes_Comments" xml:space="preserve"><value>Comments</value></data>
+  <data name="Notes_CommentsCount" xml:space="preserve"><value>Comments ({0})</value></data>
+  <data name="Notes_Edited" xml:space="preserve"><value>Edited {0} at {1} · {2} words</value></data>
+  <data name="Notes_Info" xml:space="preserve"><value>Info</value></data>
+  <data name="Notes_InfoToggle" xml:space="preserve"><value>Show or hide information</value></data>
+  <data name="Notes_NewComment" xml:space="preserve"><value>New comment</value></data>
+  <data name="Notes_NewProperty" xml:space="preserve"><value>New property…</value></data>
+  <data name="Notes_Properties" xml:space="preserve"><value>Properties</value></data>
+  <data name="Notes_PropertyName" xml:space="preserve"><value>Name</value></data>
+  <data name="Notes_PropertyOptions" xml:space="preserve"><value>Options, separated by commas</value></data>
+  <data name="Notes_PropertyType" xml:space="preserve"><value>Type</value></data>
+  <data name="Notes_RemoveProperty" xml:space="preserve"><value>Remove property</value></data>
+  <data name="Notes_Reopen" xml:space="preserve"><value>Reopen</value></data>
+  <data name="Notes_Replies_few" xml:space="preserve"><value>{0} replies</value></data>
+  <data name="Notes_Replies_many" xml:space="preserve"><value>{0} replies</value></data>
+  <data name="Notes_Replies_one" xml:space="preserve"><value>{0} reply</value></data>
+  <data name="Notes_Reply" xml:space="preserve"><value>Reply</value></data>
+  <data name="Notes_Resolve" xml:space="preserve"><value>Resolve</value></data>
+  <data name="Notes_Resolved" xml:space="preserve"><value>Resolved ({0})</value></data>
+  <data name="Notes_Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Notes_Type_checkbox" xml:space="preserve"><value>Checkbox</value></data>
+  <data name="Notes_Type_date" xml:space="preserve"><value>Date</value></data>
+  <data name="Notes_Type_multi" xml:space="preserve"><value>Multi-select</value></data>
+  <data name="Notes_Type_note" xml:space="preserve"><value>Note</value></data>
+  <data name="Notes_Type_number" xml:space="preserve"><value>Number</value></data>
+  <data name="Notes_Type_select" xml:space="preserve"><value>Select</value></data>
+  <data name="Notes_Type_text" xml:space="preserve"><value>Text</value></data>
+  <data name="Notes_Type_url" xml:space="preserve"><value>Link</value></data>
+  <data name="Notes_Type_user" xml:space="preserve"><value>Person</value></data>
+  <data name="Notes_Attach" xml:space="preserve"><value>Insert a picture or a file</value></data>
+  <data name="Notes_LinkNote" xml:space="preserve"><value>Link to a note</value></data>
+  <data name="Notes_Mention" xml:space="preserve"><value>Mention</value></data>
+  <data name="Notes_NoNotes" xml:space="preserve"><value>No other notes in this collection</value></data>
+  <data name="Notes_NoPeople" xml:space="preserve"><value>There is nobody to mention</value></data>
+  <data name="Notes_UploadFailed" xml:space="preserve"><value>{0} could not be uploaded.</value></data>
+  <data name="Notes_AddPerson" xml:space="preserve"><value>Add a person</value></data>
+  <data name="Notes_Days_few" xml:space="preserve"><value>{0} days</value></data>
+  <data name="Notes_Days_many" xml:space="preserve"><value>{0} days</value></data>
+  <data name="Notes_Days_one" xml:space="preserve"><value>{0} day</value></data>
+  <data name="Notes_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Notes_LinkCopied" xml:space="preserve"><value>Link copied</value></data>
+  <data name="Notes_LinkCopy" xml:space="preserve"><value>Copy link</value></data>
+  <data name="Notes_LinkExpiry" xml:space="preserve"><value>Expires</value></data>
+  <data name="Notes_LinkFailed" xml:space="preserve"><value>Could not create the link. Public links may be turned off on the server.</value></data>
+  <data name="Notes_LinkMade" xml:space="preserve"><value>Link from {0}</value></data>
+  <data name="Notes_LinkOnce" xml:space="preserve"><value>The link is shown only once. It stays on the clipboard for 10 minutes and is not synced to other devices.</value></data>
+  <data name="Notes_LinkPassword" xml:space="preserve"><value>Password</value></data>
+  <data name="Notes_LinkRevoke" xml:space="preserve"><value>Revoke link</value></data>
+  <data name="Notes_LinkUntil" xml:space="preserve"><value>until {0}</value></data>
+  <data name="Notes_Mentions" xml:space="preserve"><value>Mentions</value></data>
+  <data name="Notes_MentionsLead" xml:space="preserve"><value>Notes where somebody mentioned you.</value></data>
+  <data name="Notes_Never" xml:space="preserve"><value>Never</value></data>
+  <data name="Notes_NoPassword" xml:space="preserve"><value>No password</value></data>
+  <data name="Notes_PasswordShort" xml:space="preserve"><value>The password needs at least 8 characters.</value></data>
+  <data name="Notes_PersonHint" xml:space="preserve"><value>Name</value></data>
+  <data name="Notes_PublicLead" xml:space="preserve"><value>Anyone with the link can read.</value></data>
+  <data name="Notes_PublicLink" xml:space="preserve"><value>Public link</value></data>
+  <data name="Notes_Role_editor" xml:space="preserve"><value>Can edit</value></data>
+  <data name="Notes_Role_owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Notes_Role_viewer" xml:space="preserve"><value>Can view</value></data>
+  <data name="Notes_Search" xml:space="preserve"><value>Search notes (Ctrl+K)</value></data>
+  <data name="Notes_Share" xml:space="preserve"><value>Share</value></data>
+  <data name="Notes_ShareFailed" xml:space="preserve"><value>Could not add. Members of the collection already have access.</value></data>
+  <data name="Notes_ShareTitle" xml:space="preserve"><value>Share note</value></data>
+  <data name="Notes_Unshare" xml:space="preserve"><value>Remove</value></data>
+  <data name="Notes_You" xml:space="preserve"><value>{0} (you)</value></data>
+  <data name="Notes_Blank" xml:space="preserve"><value>Blank note</value></data>
+  <data name="Notes_BlankLead" xml:space="preserve"><value>Just a title</value></data>
+  <data name="Notes_Bullets" xml:space="preserve"><value>Bulleted list</value></data>
+  <data name="Notes_Callout" xml:space="preserve"><value>Callout</value></data>
+  <data name="Notes_CheckList" xml:space="preserve"><value>Checklist</value></data>
+  <data name="Notes_Choose" xml:space="preserve"><value>Choose files</value></data>
+  <data name="Notes_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Notes_Code" xml:space="preserve"><value>Code</value></data>
+  <data name="Notes_Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Notes_DoExport" xml:space="preserve"><value>Export</value></data>
+  <data name="Notes_Everything" xml:space="preserve"><value>All my notes</value></data>
+  <data name="Notes_Export" xml:space="preserve"><value>Export and import…</value></data>
+  <data name="Notes_ExportFailed" xml:space="preserve"><value>The export failed.</value></data>
+  <data name="Notes_ExportTitle" xml:space="preserve"><value>Export notes</value></data>
+  <data name="Notes_FindFolder" xml:space="preserve"><value>Find a folder</value></data>
+  <data name="Notes_FolderName" xml:space="preserve"><value>Folder name</value></data>
+  <data name="Notes_Format" xml:space="preserve"><value>Format</value></data>
+  <data name="Notes_History" xml:space="preserve"><value>Version history</value></data>
+  <data name="Notes_HistoryTitle" xml:space="preserve"><value>Version history</value></data>
+  <data name="Notes_ImportFailed" xml:space="preserve"><value>The import failed.</value></data>
+  <data name="Notes_ImportLead" xml:space="preserve"><value>Import Markdown files</value></data>
+  <data name="Notes_Imported" xml:space="preserve"><value>Imported: {0}</value></data>
+  <data name="Notes_More" xml:space="preserve"><value>More options</value></data>
+  <data name="Notes_Move" xml:space="preserve"><value>Move…</value></data>
+  <data name="Notes_MoveHere" xml:space="preserve"><value>Move here</value></data>
+  <data name="Notes_MoveTitle" xml:space="preserve"><value>Move “{0}”</value></data>
+  <data name="Notes_NoVersions" xml:space="preserve"><value>No versions yet.</value></data>
+  <data name="Notes_Numbered" xml:space="preserve"><value>Numbered list</value></data>
+  <data name="Notes_Quote" xml:space="preserve"><value>Quote</value></data>
+  <data name="Notes_Restore" xml:space="preserve"><value>Restore this version</value></data>
+  <data name="Notes_SaveTemplate" xml:space="preserve"><value>Save the current note as a template</value></data>
+  <data name="Notes_SaveVersion" xml:space="preserve"><value>Save a version now</value></data>
+  <data name="Notes_Templates" xml:space="preserve"><value>New note from a template</value></data>
+  <data name="Notes_ThisFolder" xml:space="preserve"><value>Folder {0} ({1})</value></data>
+  <data name="Notes_ThisNote" xml:space="preserve"><value>Only this note</value></data>
+  <data name="Notes_Unmake" xml:space="preserve"><value>Stop being a template</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>What to export</value></data>
+  <data name="Notes_Window" xml:space="preserve"><value>Open in a new window</value></data>
 </root>

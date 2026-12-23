@@ -192,6 +192,42 @@ public static class NoteEditor
         doc.InsertText([.. path, child], 0, insert);
     }
 
+    /// Puts a note link or a mention into the line in place of `length` characters from `start`, a space after it.
+    public static NoteCaret InsertInline(YDoc doc, int[] path, int start, int length, string tag, IReadOnlyDictionary<string, object?> attrs)
+    {
+        if (length > 0) ReplaceRange(doc, path, start, length, "");
+        var pieces = Node(doc, path).Children;
+        var position = 0;
+        var child = 0;
+        for (; child < pieces.Count; child++)
+        {
+            var next = position + Length(pieces[child]);
+            if (start <= position) break;
+            if (start >= next) { position = next; continue; }
+            // inside a text: its end moves into a text of its own behind the new piece
+            var (_, after) = Cut([pieces[child]], start - position);
+            doc.RemoveText([.. path, child], start - position, next - start);
+            if (after.Count > 0) Put(doc, path, child + 1, after[0]);
+            child++;
+            break;
+        }
+        doc.InsertElement(path, child, tag, attrs);
+        var at = Math.Min(start, pieces.Sum(Length));
+        var end = at + Label(Node(doc, path).Children[child]).Length;
+        ReplaceRange(doc, path, end, 0, " ");
+        return new(path, end + 1);
+    }
+
+    /// A picture or a file gets a block of its own after the one the caret is in, and a line to go on in behind it.
+    public static NoteCaret InsertBlock(YDoc doc, int[] path, string tag, IReadOnlyDictionary<string, object?> attrs)
+    {
+        var at = path.Length == 0 ? doc.Read().Count : path[0] + 1;
+        doc.InsertElement([], at, tag, attrs);
+        var next = At(doc.Read(), [at + 1]);
+        if (next is null || !IsTextBlock(next.Tag)) doc.InsertElement([], at + 1, "paragraph");
+        return new([at + 1], 0);
+    }
+
     private static (List<YNode> Before, List<YNode> After) Cut(IReadOnlyList<YNode> line, int offset)
     {
         List<YNode> before = [], after = [];
@@ -337,6 +373,35 @@ public static class NoteEditor
         var attrs = level == 0 ? [] : new JsonObject { ["level"] = level };
         Replace(doc, path[..^1], path[^1], 1, new YNode(tag, attrs, block.Children, []));
         return new(path, offset);
+    }
+
+    /// Turns a plain line or heading into a block of code, or a block of code back into a plain line.
+    public static NoteCaret ToggleCode(YDoc doc, int[] path, int offset)
+    {
+        var all = doc.Read();
+        var block = At(all, path) ?? throw new YDocException("no block at this path");
+        if (ItemOf(all, path) is not null || !CanEdit(block)) return new(path, offset);
+        var code = block.Tag != "codeBlock";
+        // code holds text only: a mention or a link to a note would be lost
+        if (code && block.Children.Any(c => !c.IsText)) return new(path, offset);
+        var children = block.Children.Select(c => new YNode(c.Tag, c.Attrs, c.Children, c.Runs.Select(r => new YRun(r.Text, [])).ToArray())).ToArray();
+        Replace(doc, path[..^1], path[^1], 1, new YNode(code ? "codeBlock" : "paragraph", [], children, []));
+        return new(path, offset);
+    }
+
+    /// Puts a line of the page into a quote or a highlighted box, or takes the lines out of the one it is in.
+    public static NoteCaret ToggleWrap(YDoc doc, int[] path, string tag, int offset)
+    {
+        var all = doc.Read();
+        if (At(all, path) is not { } block) throw new YDocException("no block at this path");
+        if (path.Length == 2 && all[path[0]] is var around && around.Tag == tag)
+        {
+            Replace(doc, [], path[0], 1, around.Children.ToArray());
+            return new([path[0] + path[1]], offset);
+        }
+        if (path.Length != 1 || (block.Tag != "paragraph" && block.Tag != "heading")) return new(path, offset);
+        Replace(doc, [], path[0], 1, Element(tag, tag == "callout" ? new JsonObject { ["kind"] = "info" } : null, block));
+        return new([path[0], 0], offset);
     }
 
     /// Makes the line an item of a list of this kind, turns its list into that kind, or takes it out again.
