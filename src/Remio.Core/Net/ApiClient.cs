@@ -86,8 +86,9 @@ public sealed partial class ApiClient : ISyncTransport
     public Task<PushResponse> PushAsync(string deviceId, IReadOnlyList<Change> changes, CancellationToken ct = default) =>
         Send<PushResponse>(HttpMethod.Post, "sync/push", new { device_id = deviceId, changes }, ct: ct);
 
-    /// One SSE connection (GET sync/events): calls onSeq per event, returns when the server closes it.
-    public async Task ListenAsync(Func<Task> onSeq, CancellationToken ct)
+    /// One SSE connection (GET sync/events): calls onSeq per sync event and onNotes when the notes tree changed,
+    /// returns when the server closes it.
+    public async Task ListenAsync(Func<Task> onSeq, CancellationToken ct, Func<Task>? onNotes = null)
     {
         for (var attempt = 0; attempt < 2; attempt++)
         {
@@ -110,7 +111,7 @@ public sealed partial class ApiClient : ISyncTransport
                 var line = await reader.ReadLineAsync(idle.Token);
                 if (line is null) return;
                 if (line.StartsWith("event:")) type = line[6..].Trim();
-                else if (line.StartsWith("data:")) { if (type == "seq") await onSeq(); type = "message"; }
+                else if (line.StartsWith("data:")) { if (type == "seq") await onSeq(); else if (type == "notes" && onNotes is not null) await onNotes(); type = "message"; }
             }
         }
     }

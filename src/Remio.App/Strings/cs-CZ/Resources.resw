@@ -240,4 +240,39 @@
 <data name="Settings_DiagnosticsSub" xml:space="preserve"><value>Protokol synchronizace bez obsahu úkolů</value></data>
 <data name="Settings_SaveLog" xml:space="preserve"><value>Uložit protokol</value></data>
 <data name="Settings_Offline" xml:space="preserve"><value>Teď to nejde, server neodpovídá.</value></data>
+  <data name="Notes_New" xml:space="preserve"><value>Nová poznámka</value></data>
+  <data name="Notes_Loading" xml:space="preserve"><value>Načítám poznámky…</value></data>
+  <data name="Notes_Shared" xml:space="preserve"><value>Sdíleno se mnou</value></data>
+  <data name="Notes_Collections" xml:space="preserve"><value>Kolekce</value></data>
+  <data name="Notes_NewFolder" xml:space="preserve"><value>Nová složka</value></data>
+  <data name="Notes_NewCollection" xml:space="preserve"><value>Nová kolekce</value></data>
+  <data name="Notes_Trash" xml:space="preserve"><value>Koš</value></data>
+  <data name="Notes_Delete" xml:space="preserve"><value>Smazat</value></data>
+  <data name="Notes_Untitled" xml:space="preserve"><value>Bez názvu</value></data>
+  <data name="Notes_Week" xml:space="preserve"><value>Posledních 7 dní</value></data>
+  <data name="Notes_Undated" xml:space="preserve"><value>Bez data</value></data>
+  <data name="Notes_Count_one" xml:space="preserve"><value>{0} poznámka</value></data>
+  <data name="Notes_Count_few" xml:space="preserve"><value>{0} poznámky</value></data>
+  <data name="Notes_Count_many" xml:space="preserve"><value>{0} poznámek</value></data>
+  <data name="Notes_Offline" xml:space="preserve"><value>Změnu se nepodařilo uložit na server. Zkontrolujte připojení.</value></data>
+  <data name="Notes_Date" xml:space="preserve"><value>d. MMMM yyyy 'v' H:mm</value></data>
+  <data name="Notes_File" xml:space="preserve"><value>Soubor</value></data>
+  <data name="Notes_Text" xml:space="preserve"><value>Text</value></data>
+  <data name="Notes_Heading" xml:space="preserve"><value>Nadpis {0}</value></data>
+  <data name="Notes_Style" xml:space="preserve"><value>Styl odstavce</value></data>
+  <data name="Notes_Checklist" xml:space="preserve"><value>Zaškrtávací seznam</value></data>
+  <data name="Notes_List" xml:space="preserve"><value>Seznam s odrážkami</value></data>
+  <data name="Notes_Cut" xml:space="preserve"><value>Vyjmout</value></data>
+  <data name="Notes_Copy" xml:space="preserve"><value>Kopírovat</value></data>
+  <data name="Notes_Paste" xml:space="preserve"><value>Vložit</value></data>
+  <data name="Notes_RowAbove" xml:space="preserve"><value>Vložit řádek nad</value></data>
+  <data name="Notes_RowBelow" xml:space="preserve"><value>Vložit řádek pod</value></data>
+  <data name="Notes_ColumnLeft" xml:space="preserve"><value>Vložit sloupec vlevo</value></data>
+  <data name="Notes_ColumnRight" xml:space="preserve"><value>Vložit sloupec vpravo</value></data>
+  <data name="Notes_DeleteRow" xml:space="preserve"><value>Smazat řádek</value></data>
+  <data name="Notes_DeleteColumn" xml:space="preserve"><value>Smazat sloupec</value></data>
+  <data name="Notes_DeleteTable" xml:space="preserve"><value>Smazat tabulku</value></data>
+  <data name="Notes_Picture" xml:space="preserve"><value>Obrázek</value></data>
+  <data name="Notes_PictureFailed" xml:space="preserve"><value>Obrázek se nepodařilo stáhnout.</value></data>
+  <data name="Notes_FileFailed" xml:space="preserve"><value>Soubor se nepodařilo otevřít.</value></data>
 </root>

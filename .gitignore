@@ -6,3 +6,6 @@ obj/
 
 # throwaway account of the local test server
 tests/local-server.example.json
+
+# Rust build of native/
+native/target/

@@ -6,6 +6,19 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- the Rust core (native/, D-124): cargo builds it before the library and the dll goes next to every app and test -->
+  <Target Name="BuildNative" BeforeTargets="AssignTargetPaths">
+    <PropertyGroup>
+      <!-- rustup puts cargo here; a shell opened before the installation does not have it on PATH -->
+      <Cargo>cargo</Cargo>
+      <Cargo Condition="Exists('$(USERPROFILE)\.cargo\bin\cargo.exe')">&quot;$(USERPROFILE)\.cargo\bin\cargo.exe&quot;</Cargo>
+    </PropertyGroup>
+    <Exec Command="$(Cargo) build --release --manifest-path &quot;$(MSBuildProjectDirectory)\..\..\native\Cargo.toml&quot;" />
+    <ItemGroup>
+      <None Include="..\..\native\target\release\remio_native.dll" Link="remio_native.dll" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
   </ItemGroup>

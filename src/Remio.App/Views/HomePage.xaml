@@ -102,10 +102,15 @@
                             </StackPanel>
                         </Grid>
                     </Button>
-                    <StackPanel Width="56" Height="52" Spacing="3" Padding="0,8" Opacity="0.4">
-                        <FontIcon Glyph="&#xE8A5;" FontSize="18" />
-                        <TextBlock x:Uid="Rail_Notes" FontSize="10" HorizontalAlignment="Center" />
-                    </StackPanel>
+                    <Button x:Name="NotesRail" AutomationProperties.AutomationId="RailNotes" Width="56" Height="52" Padding="0" BorderThickness="0" Background="Transparent" Click="NotesRail_Click">
+                        <Grid Width="56" Height="52">
+                            <Rectangle x:Name="NotesBar" Width="3" Height="20" RadiusX="2" RadiusY="2" HorizontalAlignment="Left" Visibility="Collapsed" Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+                            <StackPanel VerticalAlignment="Center" Spacing="3">
+                                <FontIcon Glyph="&#xE8A5;" FontSize="18" />
+                                <TextBlock x:Uid="Rail_Notes" FontSize="10" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
                     <StackPanel Width="56" Height="52" Spacing="3" Padding="0,8" Opacity="0.4">
                         <FontIcon Glyph="&#xE787;" FontSize="18" />
                         <TextBlock x:Uid="Rail_Calendar" FontSize="10" HorizontalAlignment="Center" />
@@ -398,6 +403,7 @@
                     </StackPanel>
                 </ScrollViewer>
             </Grid>
+            <views:NotesView x:Name="Notes" Grid.Column="1" Grid.ColumnSpan="2" Visibility="Collapsed" />
             <views:SettingsView x:Name="Settings" Grid.Column="1" Grid.ColumnSpan="2" Visibility="Collapsed" />
         </Grid>
     </Grid>

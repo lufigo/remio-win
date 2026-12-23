@@ -240,4 +240,39 @@
 <data name="Settings_DiagnosticsSub" xml:space="preserve"><value>Sync log without task content</value></data>
 <data name="Settings_SaveLog" xml:space="preserve"><value>Save log</value></data>
 <data name="Settings_Offline" xml:space="preserve"><value>Not possible now, the server is not responding.</value></data>
+  <data name="Notes_New" xml:space="preserve"><value>New note</value></data>
+  <data name="Notes_Loading" xml:space="preserve"><value>Loading notes…</value></data>
+  <data name="Notes_Shared" xml:space="preserve"><value>Shared with me</value></data>
+  <data name="Notes_Collections" xml:space="preserve"><value>Collections</value></data>
+  <data name="Notes_NewFolder" xml:space="preserve"><value>New folder</value></data>
+  <data name="Notes_NewCollection" xml:space="preserve"><value>New collection</value></data>
+  <data name="Notes_Trash" xml:space="preserve"><value>Trash</value></data>
+  <data name="Notes_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Notes_Untitled" xml:space="preserve"><value>Untitled</value></data>
+  <data name="Notes_Week" xml:space="preserve"><value>Previous 7 days</value></data>
+  <data name="Notes_Undated" xml:space="preserve"><value>No date</value></data>
+  <data name="Notes_Count_one" xml:space="preserve"><value>{0} note</value></data>
+  <data name="Notes_Count_few" xml:space="preserve"><value>{0} notes</value></data>
+  <data name="Notes_Count_many" xml:space="preserve"><value>{0} notes</value></data>
+  <data name="Notes_Offline" xml:space="preserve"><value>The change could not be saved to the server. Check your connection.</value></data>
+  <data name="Notes_Date" xml:space="preserve"><value>MMMM d, yyyy 'at' h:mm tt</value></data>
+  <data name="Notes_File" xml:space="preserve"><value>File</value></data>
+  <data name="Notes_Text" xml:space="preserve"><value>Text</value></data>
+  <data name="Notes_Heading" xml:space="preserve"><value>Heading {0}</value></data>
+  <data name="Notes_Style" xml:space="preserve"><value>Paragraph style</value></data>
+  <data name="Notes_Checklist" xml:space="preserve"><value>Checklist</value></data>
+  <data name="Notes_List" xml:space="preserve"><value>Bulleted list</value></data>
+  <data name="Notes_Cut" xml:space="preserve"><value>Cut</value></data>
+  <data name="Notes_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Notes_Paste" xml:space="preserve"><value>Paste</value></data>
+  <data name="Notes_RowAbove" xml:space="preserve"><value>Insert row above</value></data>
+  <data name="Notes_RowBelow" xml:space="preserve"><value>Insert row below</value></data>
+  <data name="Notes_ColumnLeft" xml:space="preserve"><value>Insert column to the left</value></data>
+  <data name="Notes_ColumnRight" xml:space="preserve"><value>Insert column to the right</value></data>
+  <data name="Notes_DeleteRow" xml:space="preserve"><value>Delete row</value></data>
+  <data name="Notes_DeleteColumn" xml:space="preserve"><value>Delete column</value></data>
+  <data name="Notes_DeleteTable" xml:space="preserve"><value>Delete table</value></data>
+  <data name="Notes_Picture" xml:space="preserve"><value>Picture</value></data>
+  <data name="Notes_PictureFailed" xml:space="preserve"><value>The picture could not be downloaded.</value></data>
+  <data name="Notes_FileFailed" xml:space="preserve"><value>The file could not be opened.</value></data>
 </root>

@@ -375,22 +375,33 @@ public sealed partial class HomePage
 
     // ---- settings and notifications ----
 
-    private void ShowSettings(bool show)
+    private enum Module { Tasks, Notes, Settings }
+
+    private void ShowSettings(bool show) => ShowModule(show ? Module.Settings : Module.Tasks);
+
+    private async void ShowModule(Module module)
     {
-        Settings.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        Sidebar.Visibility = Main.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
-        SettingsBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        TasksBar.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        Sidebar.Visibility = Main.Visibility = module == Module.Tasks ? Visibility.Visible : Visibility.Collapsed;
+        Settings.Visibility = module == Module.Settings ? Visibility.Visible : Visibility.Collapsed;
+        Notes.Visibility = module == Module.Notes ? Visibility.Visible : Visibility.Collapsed;
+        // the box in the title bar searches tasks only so far
+        SearchBox.Visibility = module == Module.Notes ? Visibility.Collapsed : Visibility.Visible;
         var active = (Brush)Application.Current.Resources["SubtleFillColorSecondaryBrush"];
-        var none = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
-        TasksRail.Background = show ? none : active;
-        SettingsRail.Background = show ? active : none;
-        if (show) Settings.Open();
-        else Refresh();
+        foreach (var (button, bar, own) in new (Button, FrameworkElement, Module)[]
+                 { (TasksRail, TasksBar, Module.Tasks), (NotesRail, NotesBar, Module.Notes), (SettingsRail, SettingsBar, Module.Settings) })
+        {
+            button.Background = own == module ? active : new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+            bar.Visibility = own == module ? Visibility.Visible : Visibility.Collapsed;
+        }
+        if (module == Module.Notes) Notes.Open();
+        else await Notes.Leave();
+        if (module == Module.Settings) Settings.Open();
+        else if (module == Module.Tasks) Refresh();
     }
 
-    private void TasksRail_Click(object sender, RoutedEventArgs e) => ShowSettings(false);
-    private void SettingsRail_Click(object sender, RoutedEventArgs e) => ShowSettings(true);
+    private void TasksRail_Click(object sender, RoutedEventArgs e) => ShowModule(Module.Tasks);
+    private void NotesRail_Click(object sender, RoutedEventArgs e) => ShowModule(Module.Notes);
+    private void SettingsRail_Click(object sender, RoutedEventArgs e) => ShowModule(Module.Settings);
 
     /// "Done" or a click on a reminder notification.
     private void OnAsked()

@@ -84,3 +84,10 @@ Obrazovky jsou v [design/](../design/README.md). Styl majitel schválil 2026-12-
 - **Stav:** Platné
 - **Rozhodnutí:** Windows má přiřazování úkolů ve sdíleném seznamu jako Mac. Nejdřív se dokreslí do návrhu, po schválení se postaví.
 - **Alternativy:** bez přiřazování.
+
+### D-126 – Windows: stavba editoru poznámek
+- **Datum:** 2026-12-23
+- **Stav:** Platné
+- **Rozhodnutí:** Každý řádek je vlastní textové pole (`RichEditBox`). Výběr přes více řádků a Zpět/Znovu řeší aplikace sama. Zpět vrací jen vlastní kroky a jen tam, kde obsah mezitím nepřepsal někdo jiný.
+- **Alternativy:** jedno textové pole pro celou poznámku (tabulky, zaškrtávátka a obrázky v něm nejdou udělat); `UndoManager` z Yrs (vyžadoval by zásah do `remio-core`, viz D-124).
+- **Důsledky:** Logika editoru je v `Remio.Core/Notes` a má testy. Úpravy tabulek jsou v místní nabídce buňky, v návrhu nakreslené nejsou.

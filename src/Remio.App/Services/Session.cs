@@ -180,7 +180,7 @@ public sealed class Session
         await sync.SyncAsync();
         while (!ct.IsCancellationRequested)
         {
-            try { await api.ListenAsync(sync.SyncAsync, ct); }
+            try { await api.ListenAsync(sync.SyncAsync, ct, NotesStore.Current.RefreshAsync); }
             catch (ApiException e) when (e.Failure == ApiFailure.SignedOut) { return; }
             catch (Exception e) when (e is ApiException or HttpRequestException or IOException or OperationCanceledException) { }
             try { await Task.Delay(TimeSpan.FromSeconds(5), ct); }
@@ -203,6 +203,7 @@ public sealed class Session
         if (Api is not null && Api.IsSignedIn) await Api.LogoutAsync();
         Reminders.Clear();
         Files.Erase();
+        NotesStore.Current.Erase();
         File.Delete(_log);
         Database.EraseAll();
         Api = null;

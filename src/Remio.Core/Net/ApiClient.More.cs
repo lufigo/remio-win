@@ -43,7 +43,7 @@ public sealed partial class ApiClient
 
     public async Task UploadAsync(string attachmentId, string path, CancellationToken ct = default)
     {
-        using var res = await Transfer(HttpMethod.Put, attachmentId, () =>
+        using var res = await Transfer(HttpMethod.Put, "attachments/" + attachmentId, () =>
         {
             var content = new StreamContent(File.OpenRead(path));
             content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
@@ -51,19 +51,25 @@ public sealed partial class ApiClient
         }, ct);
     }
 
-    public async Task DownloadAsync(string attachmentId, string path, CancellationToken ct = default)
+    public Task DownloadAsync(string attachmentId, string path, CancellationToken ct = default) =>
+        SaveAsync("attachments/" + attachmentId, path, ct);
+
+    public Task DownloadNoteFileAsync(string fileId, string path, CancellationToken ct = default) =>
+        SaveAsync("notes/files/" + fileId, path, ct);
+
+    private async Task SaveAsync(string from, string path, CancellationToken ct)
     {
-        using var res = await Transfer(HttpMethod.Get, attachmentId, null, ct);
+        using var res = await Transfer(HttpMethod.Get, from, null, ct);
         var part = path + ".part";
         await using (var file = File.Create(part)) await res.Content.CopyToAsync(file, ct);
         File.Move(part, path, true);
     }
 
-    private async Task<HttpResponseMessage> Transfer(HttpMethod method, string id, Func<HttpContent>? content, CancellationToken ct)
+    private async Task<HttpResponseMessage> Transfer(HttpMethod method, string from, Func<HttpContent>? content, CancellationToken ct)
     {
         for (var attempt = 0; ; attempt++)
         {
-            using var req = Request(method, "attachments/" + id, null, auth: true);
+            using var req = Request(method, from, null, auth: true);
             req.Content = content?.Invoke();
             HttpResponseMessage res;
             try { res = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct); }
