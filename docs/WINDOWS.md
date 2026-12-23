@@ -6,6 +6,10 @@ Funkce a chování Macu, ze kterých se vychází, popisují [docs/APPLE.md](htt
 
 Rozhodnutí o Windows se zapisují sem s číslem z řady hlavního repa (`D-xxx`).
 
+## Návrh
+
+Obrazovky jsou v [design/](../design/README.md). Styl majitel schválil 2026-12-23. Zatím nenakreslené: import a export, přesun a šablony poznámek, zmínky a komentáře v detailu, veřejný odkaz poznámky, nastavení kalendáře a jeho zdroje, editor typu schůzky, Najít čas, tmavé varianty kromě Úkolů.
+
 ## Otevřené
 
 - Ověřit, že Win+Alt+R nepoužívá systém.
